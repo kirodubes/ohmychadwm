@@ -8,6 +8,13 @@
   (installing the rebuilt bar, the system and login-screen cursor) failed. Found on a VM installed with archinstall.
 - **README: install `ohmychadwm`, not `ohmychadwm-git`.** That package name no longer exists, so the README's install
   command failed on plain Arch.
+- **README says it near the top: made for plain Arch too.** A short block right under the Kiro download link gives the three
+  steps (Nemesis repository, `pacman -S ohmychadwm`, log in) and points to the tweak tool's **Install what's missing…**.
+  The tweak tool joins the components table.
+- **README "Requirements" rewritten.** The old hand list had package names that don't exist (`notify-send`,
+  `nm-applet`), a `yay` for a font that is in extra and already a dependency, and picom. Now: the package pulls in what
+  it needs; one `pacman -S` line for the optional tray apps that are in extra; blueberry, volctl (+ snixembed) and
+  fastcompmgr-git named as AUR packages.
 
 ### Technical Details
 - `run.sh` already starts `/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1`; on the Kiro ISO the package
@@ -16,7 +23,7 @@
 - The dependency lives in KIRO-PKG-BUILD-APPS `ohmychadwm/PKGBUILD` (moved from optdepends to depends).
 
 ### Files Modified
-- `README.md`, `CLAUDE.md` (package name)
+- `README.md` (package name, plain Arch block, components table, Requirements), `CLAUDE.md` (package name)
 - KIRO-PKG-BUILD-APPS: `ohmychadwm/PKGBUILD`
 
 ## 2026.11.27

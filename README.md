@@ -17,6 +17,12 @@ Even [Dusk](https://github.com/bakkeby/dusk) was at some point an inspiration to
 `ohmychadwm` is a complete desktop environment configuration, not just a window manager built for and on Kiro.
 Kiro can be downloaded on [Sourceforge](https://sourceforge.net/projects/kiro/files/).
 
+> **Made for plain Arch Linux too.** You don't need Kiro: on an Arch install of your own (archinstall works fine),
+> add the Nemesis repository, run `sudo pacman -S ohmychadwm` and log into ohmychadwm. The package brings everything
+> it needs, including the Ohmychadwm Tweak Tool, which opens at your first login. Its Themes page offers
+> **Install what's missing…** for the wallpapers, GTK and icon themes and cursors that Kiro ships but plain Arch
+> doesn't, and every look works before you install them. Steps: [Install & Start](#install--start).
+
 It combines:
 
 | Component                       | Role                                            |
@@ -29,24 +35,23 @@ It combines:
 | **feh**                         | Wallpaper manager                               |
 | **variety**                     | Wallpaper fetcher/manager                       |
 | **alacritty**                   | Terminal emulator                               |
+| **ohmychadwm-tweak-tool**       | Settings app — themes, displays, keyboard, bar  |
 
 ---
 
 ## Requirements
 
+An Arch Linux system with Xorg and a display manager (SDDM, LightDM, …). `sudo pacman -S ohmychadwm` pulls in
+everything the desktop needs (rofi, feh, sxhkd, alacritty, the Nerd font, the password prompt, the tweak tool).
+
+Optional: the tray apps that `run.sh` starts when they are installed:
+
 ```bash
-# Core (required)
-sudo pacman -S base-devel libx11 libxft libxinerama imlib2 \
-               rofi feh sxhkd alacritty picom notify-send xclip \
-               maim slop fzf btop ncdu inxi lm_sensors
-
-# Fonts — install at least one Nerd Font
-yay -S ttf-jetbrains-mono-nerd
-
-# Optional but recommended
-sudo pacman -S redshift xautolock numlockx volctl snixembed flameshot \
-               nm-applet xfce4-power-manager blueberry
+sudo pacman -S network-manager-applet xfce4-power-manager xfce4-notifyd flameshot numlockx
 ```
+
+`blueberry`, `volctl` (with `snixembed`) and `fastcompmgr-git` come from the AUR on plain Arch.
+`pacman -Si ohmychadwm` lists every optional package with what it is for.
 
 ---
 
