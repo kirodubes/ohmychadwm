@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.03
+
+### What Changed
+- **Password prompts work on a plain Arch install.** `polkit-gnome` is now a dependency instead of optional. Without
+  it, nothing on a plain Arch install could ask for the password, so every change in the tweak tool that needs root
+  (installing the rebuilt bar, the system and login-screen cursor) failed. Found on a VM installed with archinstall.
+- **README: install `ohmychadwm`, not `ohmychadwm-git`.** That package name no longer exists, so the README's install
+  command failed on plain Arch.
+
+### Technical Details
+- `run.sh` already starts `/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1`; on the Kiro ISO the package
+  comes in through the ISO package list, so the missing dependency only showed outside Kiro. pkexec said "Error
+  creating textual authentication agent".
+- The dependency lives in KIRO-PKG-BUILD-APPS `ohmychadwm/PKGBUILD` (moved from optdepends to depends).
+
+### Files Modified
+- `README.md`, `CLAUDE.md` (package name)
+- KIRO-PKG-BUILD-APPS: `ohmychadwm/PKGBUILD`
+
 ## 2026.11.27
 
 ### What Changed

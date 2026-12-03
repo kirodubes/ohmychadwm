@@ -66,7 +66,7 @@ Server = https://erikdubois.github.io/$repo/$arch
 
 ```bash
 sudo pacman -Syu
-sudo pacman -S ohmychadwm-git
+sudo pacman -S ohmychadwm
 ```
 
 Logout and log into ohmychadwm with sddm or other display managers.

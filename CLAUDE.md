@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-**ohmychadwm** is an X11 desktop environment built on chadwm (a patched dwm fork). It ships as the `ohmychadwm-git` package from the Nemesis repo. The repo contains: compiled C source for the WM and status bar, bash scripts, config files, and 43 color themes. It is deployed by copying `/etc/skel/.config/ohmychadwm/` to `~/.config/ohmychadwm/` on first login.
+**ohmychadwm** is an X11 desktop environment built on chadwm (a patched dwm fork). It ships as the `ohmychadwm` package from the Nemesis repo. The repo contains: compiled C source for the WM and status bar, bash scripts, config files, and 43 color themes. It is deployed by copying `/etc/skel/.config/ohmychadwm/` to `~/.config/ohmychadwm/` on first login.
 
 ## Build commands
 
