@@ -12,7 +12,9 @@
   on and the one Super+Return opens.
 
 ### Technical Details
-- `light_up`/`light_down` in config.def.h and config.def.h.default: `brightnessctl set 5%+` / `5%-`. sxhkdrc: `brightnessctl set 10%+` / `10%-`.
+- `light_up`/`light_down` in config.def.h and config.def.h.default: `brightnessctl -c backlight set 5%+` / `5%-`. sxhkdrc: the same with `10%`.
+- `-c backlight` is needed: without it brightnessctl falls back to any LED when there is no backlight. On riker
+  (desktop) it picked `input18::numlock`; with the class set it stops with "Failed to read any devices".
 - brightnessctl changes the backlight through systemd-logind, so no setuid or udev rule is needed.
 - Existing users keep their own `~/.config` copy with `light` until they update it from skel.
 - `ClkStatusText` + `Button2` in config.def.h and config.def.h.default: `SHCMD("alacritty")`. rofi `config.rasi`: `terminal: "alacritty";`. The commented-out `SHCMD("st")` Super+Return line is left as is.
