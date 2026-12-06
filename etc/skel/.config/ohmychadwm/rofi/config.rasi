@@ -4,7 +4,7 @@ configuration{
     font: "JetBrainsMono Nerd Font Mono Bold 13";
     show-icons: true;
 /*  icon-theme: "Paper Mono";  follow the GTK icon theme */
-    terminal: "st";
+    terminal: "alacritty";
     drun-display-format: "{icon} {name}";
     location: 0;
     disable-history: false;
