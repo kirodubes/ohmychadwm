@@ -86,10 +86,10 @@ The rebuild script copies `config.def.h` → `config.h`, compiles, installs, and
 
 ## Keyboard layout (AZERTY ↔ QWERTY)
 
-ohmychadwm ships with an **AZERTY (Belgian)** layout by default. If you use a
-**QWERTY** keyboard (most of the world), the workspace keys won't line up — on
-QWERTY you want `Super + 1..9` to switch tags, but the AZERTY build listens for
-`Super + & é " ' (` instead. Switching the layout fixes that.
+ohmychadwm ships the **QWERTY** build, and that build also listens to the
+**Belgian AZERTY** keys (`Super + & é " ' (` …), so the workspace keys work on
+both keyboards without a rebuild. Switching to the AZERTY build below drops the
+QWERTY keys; switching back brings both again.
 
 **Only a few keys differ** between the two layouts — the number-row tag keys
 (`Super + 1..9`), the gap-resize keys, the "view all tags" key, and the

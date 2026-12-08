@@ -600,6 +600,33 @@ static const Key keys[] = {
     TAGKEYS(                               KEY_TAG7,                    7)
     TAGKEYS(                               KEY_TAG8,                    8)
 
+#if !KIRO_AZERTY
+    /* The shipped QWERTY build also listens to the Belgian AZERTY symbols, so a user who picked a Belgian keyboard
+     * in the installer has working tag, gap, view-all and next-monitor keys without a rebuild (2026-12-05, picard:
+     * super+2 did nothing). dwm matches the unshifted symbol of a key: on QWERTY no key gives & é " ( § è ! ç or à
+     * unshifted, so only ' (tag 4) and ; (next monitor) also fire there, and both were free. */
+    TAGKEYS(                               XK_ampersand,                0)
+    TAGKEYS(                               XK_eacute,                   1)
+    TAGKEYS(                               XK_quotedbl,                 2)
+    TAGKEYS(                               XK_apostrophe,               3)
+    TAGKEYS(                               XK_parenleft,                4)
+    TAGKEYS(                               XK_section,                  5)
+    TAGKEYS(                               XK_egrave,                   6)
+    TAGKEYS(                               XK_exclam,                   7)
+    TAGKEYS(                               XK_ccedilla,                 8)
+    { MODKEY|ControlMask,               XK_section,           incrihgaps,     {.i = +1 } },
+    { MODKEY|ControlMask|ShiftMask,     XK_section,           incrihgaps,     {.i = -1 } },
+    { MODKEY|ControlMask,               XK_egrave,            incrivgaps,     {.i = +1 } },
+    { MODKEY|ControlMask|ShiftMask,     XK_egrave,            incrivgaps,     {.i = -1 } },
+    { MODKEY|ControlMask,               XK_exclam,            incrohgaps,     {.i = +1 } },
+    { MODKEY|ControlMask|ShiftMask,     XK_exclam,            incrohgaps,     {.i = -1 } },
+    { MODKEY|ControlMask,               XK_ccedilla,          incrovgaps,     {.i = +1 } },
+    { MODKEY|ControlMask|ShiftMask,     XK_ccedilla,          incrovgaps,     {.i = -1 } },
+    { MODKEY,                           XK_agrave,    view,         {.ui = ~0 } },
+    { MODKEY|ShiftMask,                 XK_agrave,    tag,          {.ui = ~0 } },
+    { MODKEY,                           XK_semicolon, focusmon,     {.i = +1 } },
+#endif
+
 };
 
 /* button definitions */

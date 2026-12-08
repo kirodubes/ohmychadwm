@@ -1,6 +1,6 @@
 [Desktop Entry]
 Encoding=UTF-8
-Name=Ohmychadwm
+Name=Kiro Ohmychadwm
 Comment=Dynamic window manager
 Exec=/usr/bin/exec-ohmychadwm
 Icon=chadwm

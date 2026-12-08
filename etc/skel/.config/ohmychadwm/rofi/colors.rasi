@@ -7,4 +7,5 @@
   bar:  #1F1F1FFF;
   fg:   #FFFFFFFF;
   ac:   #f15495ff;
+  sa:   #ffb30033;   /* selected entry: the bga amber (was undefined: rofi warned and drew no highlight) */
 }

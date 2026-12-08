@@ -3,17 +3,13 @@
 cd ~
 
 # Check if ~/.config/ohmychadwm exists
-if [ ! -d "$HOME/.config/ohmychadwm" ]; then
-    echo "Directory ~/.config/ohmychadwm does not exist. Copying from /etc/skel/.config/ohmychadwm..."
-
-    # Ensure the target directory exists
+# kiro-seed-config (kiro-system-files) copies the config from /etc/skel when it is missing; the shared helper of
+# every Kiro tiling WM. Without kiro-system-files (plain Arch through ATT) the old inline copy still runs.
+if [ -x /usr/local/bin/kiro-seed-config ]; then
+    /usr/local/bin/kiro-seed-config .config/ohmychadwm
+elif [ ! -d "$HOME/.config/ohmychadwm" ]; then
     mkdir -p "$HOME/.config"
-
-    # Copy the contents from /etc/skel/.config/ohmychadwm to ~/.config/ohmychadwm
     cp -r /etc/skel/.config/ohmychadwm "$HOME/.config/ohmychadwm"
-
-else
-    echo "Directory ~/.config/ohmychadwm already exists. Skipping copy."
 fi
 
 # Run the script

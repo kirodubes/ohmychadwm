@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **Config folder created at login** when it is missing (a desktop installed after the user was made never got it from skel), through kiro-seed-config from kiro-system-files. The inline fallback stays for systems without it.
+- The QWERTY build also listens to the Belgian AZERTY keys (tags, gaps, view-all, next monitor).
+- Brightness keys use brightnessctl, limited to the backlight.
+- Session shown as "Kiro Ohmychadwm"; the selected app-menu entry has a colour again.
+
+### Technical Details
+- Promoted from the testing twin ohmychadwm-nemesis (54212bd): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/ohmychadwm/README.md`
+- `etc/skel/.config/ohmychadwm/chadwm/config.def.h`
+- `etc/skel/.config/ohmychadwm/chadwm/config.def.h.default`
+- `etc/skel/.config/ohmychadwm/rofi/colors.rasi`
+- `usr/bin/exec-ohmychadwm`
+- `usr/share/xsessions/ohmychadwm.desktop`
+
 ## 2026.12.06
 
 ### What Changed
