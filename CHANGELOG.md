@@ -30,8 +30,7 @@
 - Session shown as "Kiro Ohmychadwm"; the selected app-menu entry has a colour again.
 
 ### Technical Details
-- Promoted from the testing twin ohmychadwm-nemesis (54212bd): its tested files copied in, not merged, so the twin's docs and package name stay there.
-- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+- Tested first on a separate development build on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08), then its tested files copied in.
 
 ### Files Modified
 - `etc/skel/.config/ohmychadwm/README.md`
