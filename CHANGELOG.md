@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026.12.18
+
+### What Changed
+- **Screens no longer blink with picom on Intel graphics.** picom ran with vsync off. On Intel graphics (i915) the
+  display driver rejects the vsync-off ("async") page flips it then asks for, X retries them several times a second,
+  and a DisplayPort screen goes off and on rapidly. picom now uses vsync, as `picom-cachyos.conf` already did; the cost
+  is at most one frame of delay, and tearing is gone too. fastcompmgr was not affected.
+
+### Technical Details
+- Symptom in `/var/log/Xorg.0.log`: `Present-flip: queue async flip during flip on CRTC 0 failed: Invalid argument`,
+  followed by a flood of `(WW) modeset(0): flip queue retry`. The kernel log was clean and link-status was Good, so it
+  looked like a cable or monitor fault.
+- `vsync = false` → `vsync = true` in picom.conf, picom-edu-dwm.conf, picom-edu-nodwm.conf and picom-original.conf.
+- Existing users keep their own `~/.config/ohmychadwm/picom/` copy until they update it from skel.
+
+### Files Modified
+- `etc/skel/.config/ohmychadwm/picom/picom.conf`
+- `etc/skel/.config/ohmychadwm/picom/picom-edu-dwm.conf`
+- `etc/skel/.config/ohmychadwm/picom/picom-edu-nodwm.conf`
+- `etc/skel/.config/ohmychadwm/picom/picom-original.conf`
+
 ## 2026.12.08
 
 ### What Changed
