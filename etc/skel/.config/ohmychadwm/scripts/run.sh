@@ -81,13 +81,7 @@ sxhkd -c ~/.config/ohmychadwm/sxhkd/sxhkdrc &
 # snixembed bridges the two. --fork returns once it owns the watcher name, so
 # volctl finds it at start-up.
 command -v snixembed >/dev/null && ! pgrep -x snixembed >/dev/null && snixembed --fork
-# Volume tray: pasystray is XEmbed-native (no snixembed needed); -S = symbolic icons,
-# so the icon follows the GTK theme (white on dark). volctl stays as the fallback.
-if command -v pasystray >/dev/null; then
-  run pasystray -S
-else
-  run volctl                                          # PipeWire/PulseAudio volume tray
-fi
+run volctl                                            # PipeWire/PulseAudio volume tray
 
 # ── Wallpaper ─────────────────────────────────────────────────────────────────
 # Restore the last wallpaper set by feh (saved to ~/.fehbg automatically).

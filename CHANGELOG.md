@@ -1,22 +1,5 @@
 # Changelog
 
-## 2026.12.19
-
-### What Changed
-- **The volume icon in the bar is now pasystray, in white.** pasystray draws its icon straight into the chadwm
-  systray, so it does not go through snixembed, which crashed twice in a week and took the volctl icon with it.
-  `-S` makes it use symbolic icons, which follow the GTK theme: white on a dark theme, not the blue Surfn icon.
-  Without pasystray installed, volctl starts as before.
-
-### Technical Details
-- `run.sh`: `command -v pasystray` picks `run pasystray -S`, else `run volctl`. The snixembed line stays, so other
-  apps that only offer a StatusNotifierItem icon still show up in the tray.
-- Tested on the main dev machine since 2026-12-18: icon shows, scroll and click change the volume, white with `-S`.
-- Existing users get it through kiro-skell, since `~/.config` is never overwritten by the package.
-
-### Files Modified
-- `etc/skel/.config/ohmychadwm/scripts/run.sh`
-
 ## 2026.12.18
 
 ### What Changed
