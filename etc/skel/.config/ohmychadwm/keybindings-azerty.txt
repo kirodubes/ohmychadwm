@@ -182,6 +182,7 @@
   alt + x                 ohmychadwm system menu
   alt + shift + x         ohmychadwm system menu
   super + ctrl + s        kiro-keybindings (show this cheatsheet)
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   super + k               kiro-keybindings (show this cheatsheet)
   super + b               toggle bar
   super + shift + space   toggle bar

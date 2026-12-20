@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.20
+
+### What Changed
+- **Super+Ctrl+Shift+G opens the Gaming Tweak Tool.** The key runs `gaming-tweak-tool`; when the paid Premium is installed the same command opens Premium. It sits next to Super+Ctrl+S (kiro-keybindings) and is listed in the keybindings cheatsheet.
+
+### Technical Details
+- Same form as the `kiro-keybindings` block: an sxhkd entry `super + ctrl + shift + g` right after `super + ctrl + s`. Cheatsheet line: `super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)`.
+
+### Files Modified
+- `etc/skel/.config/ohmychadwm/keybindings-azerty.txt`, `etc/skel/.config/ohmychadwm/keybindings-qwerty.txt`, `etc/skel/.config/ohmychadwm/keybindings.txt`, `etc/skel/.config/ohmychadwm/sxhkd/sxhkdrc`
+
 ## 2026.12.18
 
 ### What Changed

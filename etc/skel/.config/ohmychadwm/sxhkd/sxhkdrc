@@ -70,6 +70,10 @@ super + alt + space
 super + ctrl + s
     kiro-keybindings
 
+#Gaming Tweak Tool (Premium when installed)
+super + ctrl + shift + g
+    gaming-tweak-tool
+
 #show keybindings
 super + k
     kiro-keybindings
