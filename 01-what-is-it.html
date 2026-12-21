@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: What is it? | Ohmychadwm tutorial</title>
+<meta name="description" content="What Ohmychadwm is: dwm, chadwm and the parts of a complete X11 tiling desktop.">
+<meta name="theme-color" content="#1e1f29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohmychadwm tutorial">
+<meta property="og:title" content="Lesson 1: What is it? | Ohmychadwm tutorial">
+<meta property="og:description" content="What Ohmychadwm is: dwm, chadwm and the parts of a complete X11 tiling desktop.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=20261221v">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var p=localStorage.getItem('ohmychadwm-palette'),a=localStorage.getItem('ohmychadwm-accent');if(p==='auto'){p=matchMedia('(prefers-color-scheme: light)').matches?'light':'dracula';}if(p){d.setAttribute('data-palette',p);}if(localStorage.getItem('ohmychadwm-a11y-large')==='1'){d.classList.add('a11y-large');}if(localStorage.getItem('ohmychadwm-a11y-contrast')==='1'){d.classList.add('a11y-contrast');}if(a&&a!=='default'){d.setAttribute('data-accent',a);}}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html">Ohmychadwm</a>
+<button type="button" class="menu-btn" aria-controls="lessons" aria-expanded="false">Lessons</button>
+</header>
+<nav class="sidebar" id="lessons" aria-label="Lessons"><a class="brand" href="index.html">Ohmychadwm</a><p class="tag">A tutorial, one lesson at a time</p><div class="search" role="search"><label class="sr-only" for="site-search">Search the tutorial</label><input type="search" id="site-search" placeholder="Search" autocomplete="off" aria-controls="search-results"><p class="sr-only" id="search-status" aria-live="polite"></p><ul class="search-results" id="search-results" hidden></ul></div><ol><li><a href="index.html"><span class="num">&#8962;</span><span>Home</span></a></li><li><a href="01-what-is-it.html" aria-current="page"><span class="num">1</span><span>What is it?</span></a></li><li><a href="02-install.html"><span class="num">2</span><span>Install</span></a></li><li><a href="03-first-login.html"><span class="num">3</span><span>First login</span></a></li><li><a href="04-keys.html"><span class="num">4</span><span>The keys</span></a></li><li><a href="05-windows-and-tags.html"><span class="num">5</span><span>Windows and tags</span></a></li><li><a href="06-menu-and-launcher.html"><span class="num">6</span><span>Menu and launcher</span></a></li><li><a href="07-themes.html"><span class="num">7</span><span>Themes</span></a></li><li><a href="08-tweak-tool.html"><span class="num">8</span><span>The Tweak Tool</span></a></li><li><a href="09-wallpapers.html"><span class="num">9</span><span>Wallpapers</span></a></li><li><a href="10-make-it-yours.html"><span class="num">10</span><span>Make it yours</span></a></li><li><a href="11-your-own-theme.html"><span class="num">11</span><span>Your own theme</span></a></li><li><a href="12-faq.html"><span class="num">12</span><span>FAQ</span></a></li><li><a href="videos.html"><span class="num">13</span><span>Videos</span></a></li><li><a href="premium.html"><span class="num">+</span><span>Premium app</span></a></li></ol><a class="btn side-btn" href="https://ko-fi.com/s/cdd60dc23c" target="_blank" rel="noopener noreferrer">Get Premium on Ko-fi<span class="sr-only"> (opens in a new tab)</span></a><div class="prefs">
+<label for="pref-palette">Colours<select id="pref-palette">
+<option value="dracula">Dracula</option><option value="nord">Nord</option>
+<option value="midnight">Midnight</option><option value="light">Light</option>
+<option value="auto">Auto (system)</option></select></label>
+<label for="pref-accent">Accent<select id="pref-accent">
+<option value="default">Palette default</option><option value="purple">Purple</option>
+<option value="cyan">Cyan</option><option value="green">Green</option>
+<option value="pink">Pink</option><option value="orange">Orange</option>
+<option value="teal">Teal</option></select></label>
+</div></nav>
+<div class="main">
+<main class="content" id="top">
+<p class="lesson-label">Lesson 1</p><h1>What is it?</h1><p class="goal"><strong>After this lesson you can</strong> explain the difference between dwm, chadwm and Ohmychadwm, and name every part of the desktop.</p>
+<h2 id="three-names-one-family">Three names, one family</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>What it is</th></tr></thead><tbody><tr><td><strong>Dwm</strong></td><td>The Dynamic Window Manager from suckless.org. Fast and very plain. You configure it by editing C source and rebuilding.</td></tr><tr><td><strong>Chadwm</strong></td><td>A fork of dwm by siduck. It adds a themed bar, tag styles, layouts and many patches.</td></tr><tr><td><strong>Ohmychadwm</strong></td><td>A complete desktop built on chadwm: patched window manager, bar, keys, menus, themes, wallpapers and a settings app, in one package.</td></tr></tbody></table></div>
+<p>A window manager only places windows on the screen. Ohmychadwm is the whole setup around it, so that the
+desktop is usable after the first login.</p>
+
+<figure><img src="assets/desktop/desktop-1.webp" alt="Ohmychadwm with a web browser above a file manager and a terminal" loading="lazy" width="1280" height="720"><figcaption>Three windows tiled without any mouse work.</figcaption></figure>
+
+<h2 id="the-parts-and-what-they-do">The parts and what they do</h2>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody><tr><td><strong>ohmychadwm</strong> (patched chadwm)</td><td>Tiling window manager. It manages the windows.</td></tr><tr><td><strong>slstatus</strong></td><td>Status bar. Shows time, CPU, RAM, network and more.</td></tr><tr><td><strong>sxhkd</strong></td><td>Keybinding daemon for the Super, Ctrl and Alt shortcuts.</td></tr><tr><td><strong>rofi</strong></td><td>App launcher and the hierarchical system menu.</td></tr><tr><td><strong>picom / fastcompmgr</strong></td><td>Compositor. Transparency and shadows.</td></tr><tr><td><strong>feh</strong></td><td>Sets the wallpaper.</td></tr><tr><td><strong>variety</strong></td><td>Fetches and rotates wallpapers.</td></tr><tr><td><strong>alacritty</strong></td><td>Terminal emulator.</td></tr><tr><td><strong>ohmychadwm-tweak-tool</strong></td><td>Settings app for themes, displays, the bar and the wallpaper.</td></tr></tbody></table></div>
+
+<h2 id="how-they-work-together">How they work together</h2>
+<ol>
+<li>You log in from the display manager and pick the Ohmychadwm session.</li>
+<li>The session starts the window manager. It starts <code>scripts/run.sh</code>, which launches the bar, the
+compositor, the key daemon, the wallpaper and the tray apps.</li>
+<li>You press a key. <code>sxhkd</code> or the window manager itself reacts: it opens a terminal, moves a window, or opens the menu.</li>
+<li>The looks come from one theme file. Change the theme, rebuild, restart, and the bar, colours and layout all change together.</li>
+</ol>
+
+<h2 id="x11-not-wayland">X11, not Wayland</h2>
+<aside class="note"><h3 id="good-to-know">Good to know</h3><p>Ohmychadwm runs on X11 only. Dwm is an X11 window manager and there is no Wayland version.</p></aside>
+
+<h2 id="do-i-need-to-know-c">Do I need to know C?</h2>
+<p>No. The menu and the Tweak Tool change the common things for you. If you want to go further, the
+configuration is a few readable header files, and lesson 10 shows the whole edit, rebuild and restart cycle.</p>
+
+<h2 id="where-does-it-come-from">Where does it come from?</h2>
+<p>It started from the ArcoLinux chadwm package. The idea of a complete, documented desktop was inspired by
+Omarchy, the Hyprland setup by Basecamp, and Ohmychadwm brings that idea to X11. The code is open source and free.</p>
+
+<aside class="tryit"><h2 id="try-it">Try it</h2><p>Nothing to type yet. Look at the table of parts and think about which one you would change first: the looks, the keys or the bar?</p></aside>
+
+<div class="pager"><a class="prev" href="index.html" rel="prev"><span class="dir">Previous</span>Home</a><a class="next" href="02-install.html" rel="next"><span class="dir">Next</span>Lesson 2: Install</a></div>
+<footer class="site-footer">
+<p>Ohmychadwm and the Ohmychadwm Tweak Tool are free and open source. Questions and feedback:
+the comments on <a href="https://www.youtube.com/@ErikDubois" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a>.
+More about Kiro at <a href="https://kiroproject.be/" target="_blank" rel="noopener noreferrer">kiroproject.be<span class="sr-only"> (opens in a new tab)</span></a>; the code is on
+<a href="https://github.com/kirodubes" target="_blank" rel="noopener noreferrer">github.com/kirodubes<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+<p>Ohmychadwm is built on <a href="https://dwm.suckless.org" target="_blank" rel="noopener noreferrer">dwm<span class="sr-only"> (opens in a new tab)</span></a> and
+<a href="https://github.com/siduck/chadwm" target="_blank" rel="noopener noreferrer">chadwm<span class="sr-only"> (opens in a new tab)</span></a> by siduck, and was inspired by
+<a href="https://github.com/basecamp/omarchy" target="_blank" rel="noopener noreferrer">Omarchy<span class="sr-only"> (opens in a new tab)</span></a> by Basecamp.</p>
+<p>Support the work: <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">Ko-fi<span class="sr-only"> (opens in a new tab)</span></a>.
+No pressure; everything on this site stays free.</p>
+</footer>
+</main>
+</div>
+<div class="a11y">
+<button type="button" class="a11y-btn" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/></svg>
+</button>
+<div class="a11y-menu" id="a11y-menu" hidden>
+<p class="a11y-title">Accessibility</p>
+<button type="button" data-a11y-toggle="large" aria-pressed="false"><span>Larger text</span><span class="state">Off</span></button>
+<button type="button" data-a11y-toggle="contrast" aria-pressed="false"><span>High contrast</span><span class="state">Off</span></button>
+</div>
+</div>
+<script src="js/search-index.js?v=20261221v"></script>
+<script src="js/site.js?v=20261221v"></script>
+</body>
+</html>

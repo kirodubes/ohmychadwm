@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9: Wallpapers | Ohmychadwm tutorial</title>
+<meta name="description" content="Wallpapers in Ohmychadwm: feh, Variety, the shipped images and the keys.">
+<meta name="theme-color" content="#1e1f29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohmychadwm tutorial">
+<meta property="og:title" content="Lesson 9: Wallpapers | Ohmychadwm tutorial">
+<meta property="og:description" content="Wallpapers in Ohmychadwm: feh, Variety, the shipped images and the keys.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=20261221v">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var p=localStorage.getItem('ohmychadwm-palette'),a=localStorage.getItem('ohmychadwm-accent');if(p==='auto'){p=matchMedia('(prefers-color-scheme: light)').matches?'light':'dracula';}if(p){d.setAttribute('data-palette',p);}if(localStorage.getItem('ohmychadwm-a11y-large')==='1'){d.classList.add('a11y-large');}if(localStorage.getItem('ohmychadwm-a11y-contrast')==='1'){d.classList.add('a11y-contrast');}if(a&&a!=='default'){d.setAttribute('data-accent',a);}}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html">Ohmychadwm</a>
+<button type="button" class="menu-btn" aria-controls="lessons" aria-expanded="false">Lessons</button>
+</header>
+<nav class="sidebar" id="lessons" aria-label="Lessons"><a class="brand" href="index.html">Ohmychadwm</a><p class="tag">A tutorial, one lesson at a time</p><div class="search" role="search"><label class="sr-only" for="site-search">Search the tutorial</label><input type="search" id="site-search" placeholder="Search" autocomplete="off" aria-controls="search-results"><p class="sr-only" id="search-status" aria-live="polite"></p><ul class="search-results" id="search-results" hidden></ul></div><ol><li><a href="index.html"><span class="num">&#8962;</span><span>Home</span></a></li><li><a href="01-what-is-it.html"><span class="num">1</span><span>What is it?</span></a></li><li><a href="02-install.html"><span class="num">2</span><span>Install</span></a></li><li><a href="03-first-login.html"><span class="num">3</span><span>First login</span></a></li><li><a href="04-keys.html"><span class="num">4</span><span>The keys</span></a></li><li><a href="05-windows-and-tags.html"><span class="num">5</span><span>Windows and tags</span></a></li><li><a href="06-menu-and-launcher.html"><span class="num">6</span><span>Menu and launcher</span></a></li><li><a href="07-themes.html"><span class="num">7</span><span>Themes</span></a></li><li><a href="08-tweak-tool.html"><span class="num">8</span><span>The Tweak Tool</span></a></li><li><a href="09-wallpapers.html" aria-current="page"><span class="num">9</span><span>Wallpapers</span></a></li><li><a href="10-make-it-yours.html"><span class="num">10</span><span>Make it yours</span></a></li><li><a href="11-your-own-theme.html"><span class="num">11</span><span>Your own theme</span></a></li><li><a href="12-faq.html"><span class="num">12</span><span>FAQ</span></a></li><li><a href="videos.html"><span class="num">13</span><span>Videos</span></a></li><li><a href="premium.html"><span class="num">+</span><span>Premium app</span></a></li></ol><a class="btn side-btn" href="https://ko-fi.com/s/cdd60dc23c" target="_blank" rel="noopener noreferrer">Get Premium on Ko-fi<span class="sr-only"> (opens in a new tab)</span></a><div class="prefs">
+<label for="pref-palette">Colours<select id="pref-palette">
+<option value="dracula">Dracula</option><option value="nord">Nord</option>
+<option value="midnight">Midnight</option><option value="light">Light</option>
+<option value="auto">Auto (system)</option></select></label>
+<label for="pref-accent">Accent<select id="pref-accent">
+<option value="default">Palette default</option><option value="purple">Purple</option>
+<option value="cyan">Cyan</option><option value="green">Green</option>
+<option value="pink">Pink</option><option value="orange">Orange</option>
+<option value="teal">Teal</option></select></label>
+</div></nav>
+<div class="main">
+<main class="content" id="top">
+<p class="lesson-label">Lesson 9</p><h1>Wallpapers</h1><p class="goal"><strong>After this lesson you can</strong> set a wallpaper in three ways, rotate wallpapers with Variety and add your own.</p>
+<p>Two programs handle the wallpaper. <strong>feh</strong> sets it, at every login from <code>~/.fehbg</code>.
+<strong>Variety</strong> downloads wallpapers and can change them on a timer. You can use either, or both.</p>
+
+<h2 id="three-ways-to-set-a-wallpaper">Three ways to set a wallpaper</h2>
+<ul>
+<li><strong>Menu:</strong> <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd>, then Appearance, then Wallpaper.</li>
+<li><strong>Tweak Tool:</strong> the Wallpaper page, with a preview and a fill mode (lesson 8).</li>
+<li><strong>Variety keys:</strong> see the table below.</li>
+</ul>
+
+<h2 id="variety-keys">Variety keys</h2>
+<div class="table-wrap"><table><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td><kbd>Alt</kbd> + <kbd>n</kbd> or <kbd>Alt</kbd> + <kbd>Right</kbd></td><td>Next wallpaper</td></tr><tr><td><kbd>Alt</kbd> + <kbd>p</kbd> or <kbd>Alt</kbd> + <kbd>Left</kbd></td><td>Previous wallpaper</td></tr><tr><td><kbd>Alt</kbd> + <kbd>f</kbd></td><td>Mark as favourite</td></tr><tr><td><kbd>Alt</kbd> + <kbd>t</kbd></td><td>Move to trash</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Up</kbd></td><td>Pause the timer</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Down</kbd></td><td>Resume the timer</td></tr><tr><td><kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>Space</kbd></td><td>Open the wallpaper selector</td></tr><tr><td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>u</kbd></td><td>Recolour with pywal from the current wallpaper</td></tr></tbody></table></div>
+<p>The <kbd>Alt</kbd> + <kbd>Shift</kbd> versions of n, p, f and t do the same as the plain ones and recolour with pywal afterwards.</p>
+
+<h2 id="the-shipped-wallpapers">The shipped wallpapers</h2>
+<p>Wallpapers live in <code>~/.config/ohmychadwm/wallpapers/</code>. A file named after a theme, such as
+<code>nord.jpg</code>, is restored automatically when you switch to that theme. Click a picture to enlarge it.</p>
+<div class="grid2"><figure><img src="assets/wallpapers/bright.webp" alt="The bright wallpaper" loading="lazy" width="960" height="540"><figcaption>bright</figcaption></figure><figure><img src="assets/wallpapers/clonewar.webp" alt="The clonewar wallpaper" loading="lazy" width="960" height="540"><figcaption>clonewar</figcaption></figure><figure><img src="assets/wallpapers/doors.webp" alt="The doors wallpaper" loading="lazy" width="960" height="540"><figcaption>doors</figcaption></figure><figure><img src="assets/wallpapers/dracula.webp" alt="The dracula wallpaper" loading="lazy" width="960" height="540"><figcaption>dracula</figcaption></figure><figure><img src="assets/wallpapers/dracul.webp" alt="The dracul wallpaper" loading="lazy" width="960" height="540"><figcaption>dracul</figcaption></figure><figure><img src="assets/wallpapers/dragon.webp" alt="The dragon wallpaper" loading="lazy" width="960" height="540"><figcaption>dragon</figcaption></figure><figure><img src="assets/wallpapers/drwho.webp" alt="The drwho wallpaper" loading="lazy" width="960" height="540"><figcaption>drwho</figcaption></figure><figure><img src="assets/wallpapers/everforest.webp" alt="The everforest wallpaper" loading="lazy" width="960" height="540"><figcaption>everforest</figcaption></figure><figure><img src="assets/wallpapers/faraway.webp" alt="The faraway wallpaper" loading="lazy" width="960" height="540"><figcaption>faraway</figcaption></figure><figure><img src="assets/wallpapers/goodnight.webp" alt="The goodnight wallpaper" loading="lazy" width="960" height="540"><figcaption>goodnight</figcaption></figure><figure><img src="assets/wallpapers/kiro-swirl.webp" alt="The kiro-swirl wallpaper" loading="lazy" width="960" height="540"><figcaption>kiro-swirl</figcaption></figure><figure><img src="assets/wallpapers/lookinto.webp" alt="The lookinto wallpaper" loading="lazy" width="960" height="540"><figcaption>lookinto</figcaption></figure><figure><img src="assets/wallpapers/mars.webp" alt="The mars wallpaper" loading="lazy" width="960" height="540"><figcaption>mars</figcaption></figure><figure><img src="assets/wallpapers/material.webp" alt="The material wallpaper" loading="lazy" width="960" height="540"><figcaption>material</figcaption></figure><figure><img src="assets/wallpapers/meditation.webp" alt="The meditation wallpaper" loading="lazy" width="960" height="540"><figcaption>meditation</figcaption></figure><figure><img src="assets/wallpapers/prime.webp" alt="The prime wallpaper" loading="lazy" width="960" height="540"><figcaption>prime</figcaption></figure><figure><img src="assets/wallpapers/rosepine.webp" alt="The rosepine wallpaper" loading="lazy" width="960" height="540"><figcaption>rosepine</figcaption></figure><figure><img src="assets/wallpapers/saturn.webp" alt="The saturn wallpaper" loading="lazy" width="960" height="540"><figcaption>saturn</figcaption></figure><figure><img src="assets/wallpapers/solarized.webp" alt="The solarized wallpaper" loading="lazy" width="960" height="540"><figcaption>solarized</figcaption></figure><figure><img src="assets/wallpapers/spiderwoman.webp" alt="The spiderwoman wallpaper" loading="lazy" width="960" height="540"><figcaption>spiderwoman</figcaption></figure><figure><img src="assets/wallpapers/starwars.webp" alt="The starwars wallpaper" loading="lazy" width="960" height="540"><figcaption>starwars</figcaption></figure><figure><img src="assets/wallpapers/summit.webp" alt="The summit wallpaper" loading="lazy" width="960" height="540"><figcaption>summit</figcaption></figure><figure><img src="assets/wallpapers/tiger.webp" alt="The tiger wallpaper" loading="lazy" width="960" height="540"><figcaption>tiger</figcaption></figure><figure><img src="assets/wallpapers/tokyonight.webp" alt="The tokyonight wallpaper" loading="lazy" width="960" height="540"><figcaption>tokyonight</figcaption></figure><figure><img src="assets/wallpapers/uranus.webp" alt="The uranus wallpaper" loading="lazy" width="960" height="540"><figcaption>uranus</figcaption></figure><figure><img src="assets/wallpapers/venom.webp" alt="The venom wallpaper" loading="lazy" width="960" height="540"><figcaption>venom</figcaption></figure></div>
+
+<h2 id="add-your-own">Add your own</h2>
+<p>Copy an image into the wallpapers folder, or point the Tweak Tool at any folder. To keep the match with a
+theme, name the file after the theme.</p>
+
+<aside class="tryit"><h2 id="try-it">Try it</h2><ol><li>Open the Tweak Tool with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd> and go to Wallpaper.</li><li>Pick a picture and press Apply.</li><li>If Variety is running, press <kbd>Alt</kbd> + <kbd>n</kbd> for the next one.</li></ol></aside>
+
+<div class="pager"><a class="prev" href="08-tweak-tool.html" rel="prev"><span class="dir">Previous</span>Lesson 8: The Tweak Tool</a><a class="next" href="10-make-it-yours.html" rel="next"><span class="dir">Next</span>Lesson 10: Make it yours</a></div>
+<footer class="site-footer">
+<p>Ohmychadwm and the Ohmychadwm Tweak Tool are free and open source. Questions and feedback:
+the comments on <a href="https://www.youtube.com/@ErikDubois" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a>.
+More about Kiro at <a href="https://kiroproject.be/" target="_blank" rel="noopener noreferrer">kiroproject.be<span class="sr-only"> (opens in a new tab)</span></a>; the code is on
+<a href="https://github.com/kirodubes" target="_blank" rel="noopener noreferrer">github.com/kirodubes<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+<p>Ohmychadwm is built on <a href="https://dwm.suckless.org" target="_blank" rel="noopener noreferrer">dwm<span class="sr-only"> (opens in a new tab)</span></a> and
+<a href="https://github.com/siduck/chadwm" target="_blank" rel="noopener noreferrer">chadwm<span class="sr-only"> (opens in a new tab)</span></a> by siduck, and was inspired by
+<a href="https://github.com/basecamp/omarchy" target="_blank" rel="noopener noreferrer">Omarchy<span class="sr-only"> (opens in a new tab)</span></a> by Basecamp.</p>
+<p>Support the work: <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">Ko-fi<span class="sr-only"> (opens in a new tab)</span></a>.
+No pressure; everything on this site stays free.</p>
+</footer>
+</main>
+</div>
+<div class="a11y">
+<button type="button" class="a11y-btn" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/></svg>
+</button>
+<div class="a11y-menu" id="a11y-menu" hidden>
+<p class="a11y-title">Accessibility</p>
+<button type="button" data-a11y-toggle="large" aria-pressed="false"><span>Larger text</span><span class="state">Off</span></button>
+<button type="button" data-a11y-toggle="contrast" aria-pressed="false"><span>High contrast</span><span class="state">Off</span></button>
+</div>
+</div>
+<script src="js/search-index.js?v=20261221v"></script>
+<script src="js/site.js?v=20261221v"></script>
+</body>
+</html>

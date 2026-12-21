@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 10: Make it yours | Ohmychadwm tutorial</title>
+<meta name="description" content="Edit, rebuild, restart: how to change the Ohmychadwm configuration.">
+<meta name="theme-color" content="#1e1f29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohmychadwm tutorial">
+<meta property="og:title" content="Lesson 10: Make it yours | Ohmychadwm tutorial">
+<meta property="og:description" content="Edit, rebuild, restart: how to change the Ohmychadwm configuration.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=20261221v">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var p=localStorage.getItem('ohmychadwm-palette'),a=localStorage.getItem('ohmychadwm-accent');if(p==='auto'){p=matchMedia('(prefers-color-scheme: light)').matches?'light':'dracula';}if(p){d.setAttribute('data-palette',p);}if(localStorage.getItem('ohmychadwm-a11y-large')==='1'){d.classList.add('a11y-large');}if(localStorage.getItem('ohmychadwm-a11y-contrast')==='1'){d.classList.add('a11y-contrast');}if(a&&a!=='default'){d.setAttribute('data-accent',a);}}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html">Ohmychadwm</a>
+<button type="button" class="menu-btn" aria-controls="lessons" aria-expanded="false">Lessons</button>
+</header>
+<nav class="sidebar" id="lessons" aria-label="Lessons"><a class="brand" href="index.html">Ohmychadwm</a><p class="tag">A tutorial, one lesson at a time</p><div class="search" role="search"><label class="sr-only" for="site-search">Search the tutorial</label><input type="search" id="site-search" placeholder="Search" autocomplete="off" aria-controls="search-results"><p class="sr-only" id="search-status" aria-live="polite"></p><ul class="search-results" id="search-results" hidden></ul></div><ol><li><a href="index.html"><span class="num">&#8962;</span><span>Home</span></a></li><li><a href="01-what-is-it.html"><span class="num">1</span><span>What is it?</span></a></li><li><a href="02-install.html"><span class="num">2</span><span>Install</span></a></li><li><a href="03-first-login.html"><span class="num">3</span><span>First login</span></a></li><li><a href="04-keys.html"><span class="num">4</span><span>The keys</span></a></li><li><a href="05-windows-and-tags.html"><span class="num">5</span><span>Windows and tags</span></a></li><li><a href="06-menu-and-launcher.html"><span class="num">6</span><span>Menu and launcher</span></a></li><li><a href="07-themes.html"><span class="num">7</span><span>Themes</span></a></li><li><a href="08-tweak-tool.html"><span class="num">8</span><span>The Tweak Tool</span></a></li><li><a href="09-wallpapers.html"><span class="num">9</span><span>Wallpapers</span></a></li><li><a href="10-make-it-yours.html" aria-current="page"><span class="num">10</span><span>Make it yours</span></a></li><li><a href="11-your-own-theme.html"><span class="num">11</span><span>Your own theme</span></a></li><li><a href="12-faq.html"><span class="num">12</span><span>FAQ</span></a></li><li><a href="videos.html"><span class="num">13</span><span>Videos</span></a></li><li><a href="premium.html"><span class="num">+</span><span>Premium app</span></a></li></ol><a class="btn side-btn" href="https://ko-fi.com/s/cdd60dc23c" target="_blank" rel="noopener noreferrer">Get Premium on Ko-fi<span class="sr-only"> (opens in a new tab)</span></a><div class="prefs">
+<label for="pref-palette">Colours<select id="pref-palette">
+<option value="dracula">Dracula</option><option value="nord">Nord</option>
+<option value="midnight">Midnight</option><option value="light">Light</option>
+<option value="auto">Auto (system)</option></select></label>
+<label for="pref-accent">Accent<select id="pref-accent">
+<option value="default">Palette default</option><option value="purple">Purple</option>
+<option value="cyan">Cyan</option><option value="green">Green</option>
+<option value="pink">Pink</option><option value="orange">Orange</option>
+<option value="teal">Teal</option></select></label>
+</div></nav>
+<div class="main">
+<main class="content" id="top">
+<p class="lesson-label">Lesson 10</p><h1>Make it yours</h1><p class="goal"><strong>After this lesson you can</strong> change the configuration, rebuild it and restart without a reboot.</p>
+<p>Everything is a plain file in <code>~/.config/ohmychadwm/</code>. The cycle is always the same:
+<strong>edit, rebuild, restart.</strong></p>
+
+<h2 id="where-things-live">Where things live</h2>
+<div class="table-wrap"><table><thead><tr><th>Folder or file</th><th>What it holds</th></tr></thead><tbody><tr><td><code>chadwm/config.def.h</code></td><td>The main window manager configuration. Edit this one.</td></tr><tr><td><code>chadwm/themes/</code></td><td>The colour themes, one <code>.h</code> file each.</td></tr><tr><td><code>chadwm/rebuild.sh</code></td><td>Recompile, reinstall, restart.</td></tr><tr><td><code>sxhkd/sxhkdrc</code></td><td>The keyboard shortcuts that sxhkd handles.</td></tr><tr><td><code>slstatus/config.def.h</code></td><td>Which modules the status bar shows.</td></tr><tr><td><code>scripts/run.sh</code></td><td>Session startup: autostart apps.</td></tr><tr><td><code>menu/menu-extension.sh</code></td><td>Your own menu entries.</td></tr><tr><td><code>wallpapers/</code></td><td>Wallpaper images.</td></tr></tbody></table></div>
+<aside class="warn"><h3 id="careful">Careful</h3><p>Never edit <code>config.h</code>. It is generated from <code>config.def.h</code> and is overwritten.</p></aside>
+
+<h2 id="edit-rebuild-restart">Edit, rebuild, restart</h2>
+<ol>
+<li>Open <code>config.def.h</code> in an editor. The menu can do it for you: Setup, Config.</li>
+<li>Rebuild. In a terminal type:</li>
+</ol>
+<div class="codeblock"><pre><code>rebuild</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>The script is <code>~/.config/ohmychadwm/chadwm/rebuild.sh</code>. If you prefer the keyboard, <kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> rebuilds too. To do the same by hand:</p>
+<div class="codeblock"><pre><code>cd ~/.config/ohmychadwm/chadwm
+make
+sudo make install</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<ol start="3">
+<li>Restart the window manager with <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>. Your windows stay on their tags.</li>
+</ol>
+<aside class="note"><h3 id="the-reboot-question">The reboot question</h3><p>At the end, <code>rebuild.sh</code> asks <em>Do you want to reboot? [Y/n]</em>. Answer <strong>n</strong>, then press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>. A reboot is not needed.</p></aside>
+<p>If the build fails, nothing is installed and your current desktop keeps working. Read the error, fix the line
+and run <code>rebuild</code> again.</p>
+
+<h2 id="change-the-status-bar">Change the status bar</h2>
+<p>Open <code>slstatus/config.def.h</code>, uncomment any block (CPU, RAM, network speed and more), then rebuild
+the bar:</p>
+<div class="codeblock"><pre><code>cd ~/.config/ohmychadwm/slstatus &amp;&amp; ./rebuild.sh</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>The text colour comes from <code>SchemeNormfg</code> in the active theme.</p>
+
+<h2 id="autostart-an-app">Autostart an app</h2>
+<p>Add a line to <code>scripts/run.sh</code> with the <code>run</code> helper, so the app starts only once:</p>
+<div class="codeblock"><pre><code>run "your-application"</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>To stop an autostart entry, put a <code>#</code> in front of the line.</p>
+
+<h2 id="change-a-key">Change a key</h2>
+<p>Most window and layout keys are in <code>chadwm/config.def.h</code> and need a rebuild. The launcher and
+application keys are in <code>sxhkd/sxhkdrc</code>. After you change keys, update the cheatsheet text file to match.</p>
+
+<h2 id="if-the-session-keeps-crashing">If the session keeps crashing</h2>
+<p>After three quick crashes the session opens a terminal. Type <code>rebuild</code> to recompile, or
+<code>kiro-skell</code> to restore the shipped configuration. The log is
+<code>~/.cache/ohmychadwm/session.log</code>.</p>
+
+<aside class="tryit"><h2 id="try-it">Try it</h2><ol><li>Open <code>slstatus/config.def.h</code> and uncomment a block.</li><li>Run <code>cd ~/.config/ohmychadwm/slstatus &amp;&amp; ./rebuild.sh</code>.</li><li>Restart with <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> and look at the bar.</li></ol></aside>
+
+<div class="pager"><a class="prev" href="09-wallpapers.html" rel="prev"><span class="dir">Previous</span>Lesson 9: Wallpapers</a><a class="next" href="11-your-own-theme.html" rel="next"><span class="dir">Next</span>Lesson 11: Your own theme</a></div>
+<footer class="site-footer">
+<p>Ohmychadwm and the Ohmychadwm Tweak Tool are free and open source. Questions and feedback:
+the comments on <a href="https://www.youtube.com/@ErikDubois" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a>.
+More about Kiro at <a href="https://kiroproject.be/" target="_blank" rel="noopener noreferrer">kiroproject.be<span class="sr-only"> (opens in a new tab)</span></a>; the code is on
+<a href="https://github.com/kirodubes" target="_blank" rel="noopener noreferrer">github.com/kirodubes<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+<p>Ohmychadwm is built on <a href="https://dwm.suckless.org" target="_blank" rel="noopener noreferrer">dwm<span class="sr-only"> (opens in a new tab)</span></a> and
+<a href="https://github.com/siduck/chadwm" target="_blank" rel="noopener noreferrer">chadwm<span class="sr-only"> (opens in a new tab)</span></a> by siduck, and was inspired by
+<a href="https://github.com/basecamp/omarchy" target="_blank" rel="noopener noreferrer">Omarchy<span class="sr-only"> (opens in a new tab)</span></a> by Basecamp.</p>
+<p>Support the work: <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">Ko-fi<span class="sr-only"> (opens in a new tab)</span></a>.
+No pressure; everything on this site stays free.</p>
+</footer>
+</main>
+</div>
+<div class="a11y">
+<button type="button" class="a11y-btn" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/></svg>
+</button>
+<div class="a11y-menu" id="a11y-menu" hidden>
+<p class="a11y-title">Accessibility</p>
+<button type="button" data-a11y-toggle="large" aria-pressed="false"><span>Larger text</span><span class="state">Off</span></button>
+<button type="button" data-a11y-toggle="contrast" aria-pressed="false"><span>High contrast</span><span class="state">Off</span></button>
+</div>
+</div>
+<script src="js/search-index.js?v=20261221v"></script>
+<script src="js/site.js?v=20261221v"></script>
+</body>
+</html>

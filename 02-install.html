@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Install | Ohmychadwm tutorial</title>
+<meta name="description" content="Install Ohmychadwm from the Nemesis repository on Kiro or plain Arch Linux.">
+<meta name="theme-color" content="#1e1f29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohmychadwm tutorial">
+<meta property="og:title" content="Lesson 2: Install | Ohmychadwm tutorial">
+<meta property="og:description" content="Install Ohmychadwm from the Nemesis repository on Kiro or plain Arch Linux.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=20261221v">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var p=localStorage.getItem('ohmychadwm-palette'),a=localStorage.getItem('ohmychadwm-accent');if(p==='auto'){p=matchMedia('(prefers-color-scheme: light)').matches?'light':'dracula';}if(p){d.setAttribute('data-palette',p);}if(localStorage.getItem('ohmychadwm-a11y-large')==='1'){d.classList.add('a11y-large');}if(localStorage.getItem('ohmychadwm-a11y-contrast')==='1'){d.classList.add('a11y-contrast');}if(a&&a!=='default'){d.setAttribute('data-accent',a);}}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html">Ohmychadwm</a>
+<button type="button" class="menu-btn" aria-controls="lessons" aria-expanded="false">Lessons</button>
+</header>
+<nav class="sidebar" id="lessons" aria-label="Lessons"><a class="brand" href="index.html">Ohmychadwm</a><p class="tag">A tutorial, one lesson at a time</p><div class="search" role="search"><label class="sr-only" for="site-search">Search the tutorial</label><input type="search" id="site-search" placeholder="Search" autocomplete="off" aria-controls="search-results"><p class="sr-only" id="search-status" aria-live="polite"></p><ul class="search-results" id="search-results" hidden></ul></div><ol><li><a href="index.html"><span class="num">&#8962;</span><span>Home</span></a></li><li><a href="01-what-is-it.html"><span class="num">1</span><span>What is it?</span></a></li><li><a href="02-install.html" aria-current="page"><span class="num">2</span><span>Install</span></a></li><li><a href="03-first-login.html"><span class="num">3</span><span>First login</span></a></li><li><a href="04-keys.html"><span class="num">4</span><span>The keys</span></a></li><li><a href="05-windows-and-tags.html"><span class="num">5</span><span>Windows and tags</span></a></li><li><a href="06-menu-and-launcher.html"><span class="num">6</span><span>Menu and launcher</span></a></li><li><a href="07-themes.html"><span class="num">7</span><span>Themes</span></a></li><li><a href="08-tweak-tool.html"><span class="num">8</span><span>The Tweak Tool</span></a></li><li><a href="09-wallpapers.html"><span class="num">9</span><span>Wallpapers</span></a></li><li><a href="10-make-it-yours.html"><span class="num">10</span><span>Make it yours</span></a></li><li><a href="11-your-own-theme.html"><span class="num">11</span><span>Your own theme</span></a></li><li><a href="12-faq.html"><span class="num">12</span><span>FAQ</span></a></li><li><a href="videos.html"><span class="num">13</span><span>Videos</span></a></li><li><a href="premium.html"><span class="num">+</span><span>Premium app</span></a></li></ol><a class="btn side-btn" href="https://ko-fi.com/s/cdd60dc23c" target="_blank" rel="noopener noreferrer">Get Premium on Ko-fi<span class="sr-only"> (opens in a new tab)</span></a><div class="prefs">
+<label for="pref-palette">Colours<select id="pref-palette">
+<option value="dracula">Dracula</option><option value="nord">Nord</option>
+<option value="midnight">Midnight</option><option value="light">Light</option>
+<option value="auto">Auto (system)</option></select></label>
+<label for="pref-accent">Accent<select id="pref-accent">
+<option value="default">Palette default</option><option value="purple">Purple</option>
+<option value="cyan">Cyan</option><option value="green">Green</option>
+<option value="pink">Pink</option><option value="orange">Orange</option>
+<option value="teal">Teal</option></select></label>
+</div></nav>
+<div class="main">
+<main class="content" id="top">
+<p class="lesson-label">Lesson 2</p><h1>Install</h1><p class="goal"><strong>After this lesson you can</strong> install Ohmychadwm on Kiro or on plain Arch Linux and start the session.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li><strong>Arch Linux only.</strong> Ohmychadwm is made for Arch Linux and for Kiro, which is Arch-based. Other
+Arch-based systems will likely work too, because they use the same <code>pacman</code> and can add the Nemesis
+repository. They are not tested with Ohmychadwm, so follow Route B at your own risk. It does not run on Debian,
+Ubuntu, Fedora and other non-Arch systems.
+<details><summary>Arch-based distributions the Arch Linux Tweak Tool supports</summary>
+<p>AcreetionOS, Arch, ArchBang, Archcraft, Archman, Artix, Axyl, BerserkerOS, BigLinux, BlendOS, Bluestar, CachyOS,
+Calam-arch, Crystal Linux, EndeavourOS, Garuda, Helwan, Liya, LinuxHub Prime, Mabox, Manjaro, Nyarch, Omarchy,
+ParchLinux, PrismLinux, RebornOS, Ryoku and StormOS.</p></details></li>
+<li><strong>X11, not Wayland.</strong> You need Xorg and a display manager such as SDDM or LightDM.</li>
+<li><strong>A 64-bit PC (x86_64).</strong> There is no official list of hardware requirements. Dwm and chadwm are very
+light, so any machine that runs Arch Linux with Xorg is a good start. Arch itself needs at least 512 MiB of RAM and
+under 2 GiB of disk for a basic install; the desktop, the apps and the wallpapers take more, so plan for
+more. Any graphics card that Xorg supports works, and a second or third display is fine.</li>
+<li><strong>Internet.</strong> The packages come from the Arch and Nemesis repositories.</li>
+</ul>
+<p>Source for the Arch numbers: the <a href="https://wiki.archlinux.org/title/Installation_guide" target="_blank" rel="noopener noreferrer">Arch installation guide<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+
+<p>There are two routes. Route A is for Kiro, where the repository is already set up. Route B is for plain Arch Linux
+and other Arch-based systems.</p>
+
+<h2 id="route-a-kiro">Route A: Kiro</h2>
+<ol>
+<li>Download Kiro from <a href="https://kiroproject.be/" target="_blank" rel="noopener noreferrer">kiroproject.be<span class="sr-only"> (opens in a new tab)</span></a> and write it to a USB stick.</li>
+<li>Start from the stick and install with the Calamares installer. The default Kiro edition comes with Xfce and Ohmychadwm.</li>
+<li>At the login screen, open the session menu and choose <strong>Ohmychadwm</strong>.</li>
+</ol>
+<p>Already on Kiro and want the latest version? Kiro knows the Nemesis repository, so update and install:</p>
+<div class="codeblock"><pre><code>sudo pacman -Syu ohmychadwm</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<div class="video-card"><span class="play" aria-hidden="true"></span><div><span class="vlabel">Video</span><span class="vtitle">Kiro 230: Kiro v26.12.01, 14 languages, AUR safety check, own NVIDIA picker and new icons</span></div><a class="btn" href="https://www.youtube.com/watch?v=KwsXJdCeKiM" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a><iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/KwsXJdCeKiM" title="Kiro 230: Kiro v26.12.01, 14 languages, AUR safety check, own NVIDIA picker and new icons" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
+<h2 id="route-b-plain-arch-linux">Route B: plain Arch Linux</h2>
+<p>Install Arch Linux first (or use your Arch-based system). <code>archinstall</code> works fine. You need Xorg and a display manager such as SDDM or LightDM.</p>
+<h3 id="1-trust-the-signing-key">1. Trust the signing key</h3>
+<div class="codeblock"><pre><code>sudo pacman-key --recv-keys 149ABD0C3A0563EE --keyserver keyserver.ubuntu.com</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<div class="codeblock"><pre><code>sudo pacman-key --lsign-key 149ABD0C3A0563EE</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<h3 id="2-add-the-repository">2. Add the repository</h3>
+<p>Open <code>/etc/pacman.conf</code> as root and add this block at the end:</p>
+<div class="codeblock"><span class="label">/etc/pacman.conf</span><pre><code>[nemesis_repo]
+Server = https://erikdubois.github.io/$repo/$arch</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<h3 id="3-install">3. Install</h3>
+<div class="codeblock"><pre><code>sudo pacman -Syu ohmychadwm</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>The package pulls in everything the desktop needs: rofi, feh, sxhkd, alacritty, the Nerd font, the password
+prompt and the Tweak Tool.</p>
+
+<h3 id="optional-tray-apps">Optional tray apps</h3>
+<p><code>run.sh</code> starts these when they are installed:</p>
+<div class="codeblock"><pre><code>sudo pacman -S network-manager-applet xfce4-power-manager xfce4-notifyd flameshot numlockx</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p><code>blueberry</code>, <code>volctl</code> (with <code>snixembed</code>) and <code>fastcompmgr-git</code> come
+from the AUR on plain Arch. <code>pacman -Si ohmychadwm</code> lists every optional package and what it is for.</p>
+
+<aside class="note"><h3 id="replacing-an-old-package">Replacing an old package</h3><p>If pacman asks to replace <code>ohmychadwm-appearance</code> with the Tweak Tool, answer <strong>Y</strong>. The Tweak Tool took over its job.</p></aside>
+
+<h2 id="start-the-session">Start the session</h2>
+<ol>
+<li>Log out of your current desktop.</li>
+<li>In the display manager, open the session menu and select <strong>Ohmychadwm</strong>.</li>
+<li>Log in.</li>
+</ol>
+
+<aside class="tryit"><h2 id="try-it">Try it</h2><p>Run <code>pacman -Qi ohmychadwm</code> in a terminal. If it prints package details, the install worked.</p><div class="codeblock"><pre><code>pacman -Qi ohmychadwm</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div></aside>
+
+<div class="pager"><a class="prev" href="01-what-is-it.html" rel="prev"><span class="dir">Previous</span>Lesson 1: What is it?</a><a class="next" href="03-first-login.html" rel="next"><span class="dir">Next</span>Lesson 3: First login</a></div>
+<footer class="site-footer">
+<p>Ohmychadwm and the Ohmychadwm Tweak Tool are free and open source. Questions and feedback:
+the comments on <a href="https://www.youtube.com/@ErikDubois" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a>.
+More about Kiro at <a href="https://kiroproject.be/" target="_blank" rel="noopener noreferrer">kiroproject.be<span class="sr-only"> (opens in a new tab)</span></a>; the code is on
+<a href="https://github.com/kirodubes" target="_blank" rel="noopener noreferrer">github.com/kirodubes<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+<p>Ohmychadwm is built on <a href="https://dwm.suckless.org" target="_blank" rel="noopener noreferrer">dwm<span class="sr-only"> (opens in a new tab)</span></a> and
+<a href="https://github.com/siduck/chadwm" target="_blank" rel="noopener noreferrer">chadwm<span class="sr-only"> (opens in a new tab)</span></a> by siduck, and was inspired by
+<a href="https://github.com/basecamp/omarchy" target="_blank" rel="noopener noreferrer">Omarchy<span class="sr-only"> (opens in a new tab)</span></a> by Basecamp.</p>
+<p>Support the work: <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">Ko-fi<span class="sr-only"> (opens in a new tab)</span></a>.
+No pressure; everything on this site stays free.</p>
+</footer>
+</main>
+</div>
+<div class="a11y">
+<button type="button" class="a11y-btn" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/></svg>
+</button>
+<div class="a11y-menu" id="a11y-menu" hidden>
+<p class="a11y-title">Accessibility</p>
+<button type="button" data-a11y-toggle="large" aria-pressed="false"><span>Larger text</span><span class="state">Off</span></button>
+<button type="button" data-a11y-toggle="contrast" aria-pressed="false"><span>High contrast</span><span class="state">Off</span></button>
+</div>
+</div>
+<script src="js/search-index.js?v=20261221v"></script>
+<script src="js/site.js?v=20261221v"></script>
+</body>
+</html>

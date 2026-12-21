@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11: Your own theme | Ohmychadwm tutorial</title>
+<meta name="description" content="Create your own Ohmychadwm theme from the wallpaper or by editing a theme file.">
+<meta name="theme-color" content="#1e1f29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohmychadwm tutorial">
+<meta property="og:title" content="Lesson 11: Your own theme | Ohmychadwm tutorial">
+<meta property="og:description" content="Create your own Ohmychadwm theme from the wallpaper or by editing a theme file.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=20261221v">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var p=localStorage.getItem('ohmychadwm-palette'),a=localStorage.getItem('ohmychadwm-accent');if(p==='auto'){p=matchMedia('(prefers-color-scheme: light)').matches?'light':'dracula';}if(p){d.setAttribute('data-palette',p);}if(localStorage.getItem('ohmychadwm-a11y-large')==='1'){d.classList.add('a11y-large');}if(localStorage.getItem('ohmychadwm-a11y-contrast')==='1'){d.classList.add('a11y-contrast');}if(a&&a!=='default'){d.setAttribute('data-accent',a);}}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html">Ohmychadwm</a>
+<button type="button" class="menu-btn" aria-controls="lessons" aria-expanded="false">Lessons</button>
+</header>
+<nav class="sidebar" id="lessons" aria-label="Lessons"><a class="brand" href="index.html">Ohmychadwm</a><p class="tag">A tutorial, one lesson at a time</p><div class="search" role="search"><label class="sr-only" for="site-search">Search the tutorial</label><input type="search" id="site-search" placeholder="Search" autocomplete="off" aria-controls="search-results"><p class="sr-only" id="search-status" aria-live="polite"></p><ul class="search-results" id="search-results" hidden></ul></div><ol><li><a href="index.html"><span class="num">&#8962;</span><span>Home</span></a></li><li><a href="01-what-is-it.html"><span class="num">1</span><span>What is it?</span></a></li><li><a href="02-install.html"><span class="num">2</span><span>Install</span></a></li><li><a href="03-first-login.html"><span class="num">3</span><span>First login</span></a></li><li><a href="04-keys.html"><span class="num">4</span><span>The keys</span></a></li><li><a href="05-windows-and-tags.html"><span class="num">5</span><span>Windows and tags</span></a></li><li><a href="06-menu-and-launcher.html"><span class="num">6</span><span>Menu and launcher</span></a></li><li><a href="07-themes.html"><span class="num">7</span><span>Themes</span></a></li><li><a href="08-tweak-tool.html"><span class="num">8</span><span>The Tweak Tool</span></a></li><li><a href="09-wallpapers.html"><span class="num">9</span><span>Wallpapers</span></a></li><li><a href="10-make-it-yours.html"><span class="num">10</span><span>Make it yours</span></a></li><li><a href="11-your-own-theme.html" aria-current="page"><span class="num">11</span><span>Your own theme</span></a></li><li><a href="12-faq.html"><span class="num">12</span><span>FAQ</span></a></li><li><a href="videos.html"><span class="num">13</span><span>Videos</span></a></li><li><a href="premium.html"><span class="num">+</span><span>Premium app</span></a></li></ol><a class="btn side-btn" href="https://ko-fi.com/s/cdd60dc23c" target="_blank" rel="noopener noreferrer">Get Premium on Ko-fi<span class="sr-only"> (opens in a new tab)</span></a><div class="prefs">
+<label for="pref-palette">Colours<select id="pref-palette">
+<option value="dracula">Dracula</option><option value="nord">Nord</option>
+<option value="midnight">Midnight</option><option value="light">Light</option>
+<option value="auto">Auto (system)</option></select></label>
+<label for="pref-accent">Accent<select id="pref-accent">
+<option value="default">Palette default</option><option value="purple">Purple</option>
+<option value="cyan">Cyan</option><option value="green">Green</option>
+<option value="pink">Pink</option><option value="orange">Orange</option>
+<option value="teal">Teal</option></select></label>
+</div></nav>
+<div class="main">
+<main class="content" id="top">
+<p class="lesson-label">Lesson 11</p><h1>Your own theme</h1><p class="goal"><strong>After this lesson you can</strong> make a theme from your wallpaper, or copy a theme file and change it.</p>
+<p>A theme is a single header file. The quickest way to your own look is to copy one you like and change the
+colours.</p>
+
+<div class="video-card"><span class="play" aria-hidden="true"></span><div><span class="vlabel">Video</span><span class="vtitle">Edu 096: Ohmychadwm, creating a new theme called meditation under 2 minutes <span class="vlen">(2:04)</span></span></div><a class="btn" href="https://www.youtube.com/watch?v=5EbUzGcUIjU" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a><iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/5EbUzGcUIjU" title="Edu 096: Ohmychadwm, creating a new theme called meditation under 2 minutes" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
+<h2 id="option-1-from-the-menu">Option 1: from the menu</h2>
+<p>Open the menu with <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd>, then Appearance, Theme, <strong>Create your own theme</strong>.
+It does the same as the script below.</p>
+
+<h2 id="option-2-from-your-wallpaper">Option 2: from your wallpaper</h2>
+<p>This script reads the colours of the current wallpaper and writes a complete theme file:</p>
+<div class="codeblock"><pre><code>~/.config/ohmychadwm/scripts/generate-chadwm-theme.sh</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+
+<h2 id="option-3-copy-and-edit">Option 3: copy and edit</h2>
+<h3 id="1-copy-a-theme">1. Copy a theme</h3>
+<div class="codeblock"><pre><code>cd ~/.config/ohmychadwm/chadwm/themes
+cp dracula.h mytheme.h</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<h3 id="2-edit-the-settings-and-colours">2. Edit the settings and colours</h3>
+<p>The top of the file holds the settings:</p>
+<div class="codeblock"><span class="label">mytheme.h</span><pre><code>#define THEME_TOPBAR 1
+#define THEME_LAYOUT LAYOUT_DWINDLE
+#define THEME_TAGS TAGS_NERD
+#define THEME_GAPS   5
+#define THEME_BORDER 2</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>Below it come the colours, as hex values:</p>
+<div class="codeblock"><span class="label">mytheme.h</span><pre><code>static const char SchemeNormbg[]       = "#1E1D2D";
+static const char SchemeSelbr[]        = "#bd93f9";</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>The names follow a pattern. <code>Norm</code> is a tag or bar that is not selected, <code>Sel</code> is the
+selected one, <code>Title</code> is the window title, <code>Tab</code> is tab mode and <code>Tag1</code> to
+<code>Tag9</code> colour each tag. The endings <code>fg</code>, <code>bg</code> and <code>br</code> mean text,
+background and border.</p>
+<h3 id="3-switch-to-it">3. Switch to it</h3>
+<p>In <code>chadwm/config.def.h</code>, comment out the current theme and add yours:</p>
+<div class="codeblock"><span class="label">config.def.h</span><pre><code>//#include "themes/dracul.h"
+#include "themes/mytheme.h"</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<h3 id="4-rebuild-and-restart">4. Rebuild and restart</h3>
+<div class="codeblock"><pre><code>rebuild</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>Answer <strong>n</strong> to the reboot question and press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>.</p>
+
+<h2 id="tag-styles">Tag styles</h2>
+<p>Set <code>THEME_TAGS</code> to one of these:</p>
+<div class="table-wrap"><table><thead><tr><th>Constant</th><th>Labels</th></tr></thead><tbody><tr><td><code>TAGS_NERD</code></td><td>Nerd Font icons (default)</td></tr><tr><td><code>TAGS_ARABIC</code></td><td>1 2 3 4 5 6 7 8 9 10</td></tr><tr><td><code>TAGS_ROMAN</code></td><td>I II III IV V VI VII VIII IX X</td></tr><tr><td><code>TAGS_POWERLINE</code></td><td>Powerline glyphs</td></tr><tr><td><code>TAGS_WEBDINGS</code></td><td>Web Chat Edit Meld Vb Mail Video Image Files Music</td></tr><tr><td><code>TAGS_JAPANESE</code></td><td>&#19968; &#20108; &#19977; &#22235; &#20116; &#20845; &#19971; &#20843; &#20061; &#21313;</td></tr><tr><td><code>TAGS_ALPHA</code></td><td>A B C D E F G H I J</td></tr><tr><td><code>TAGS_GEOMETRIC</code></td><td>&#9679; &#9632; &#9650; &#9670; &#9671; &#9733; &#10007; &#10003; + &#9675;</td></tr><tr><td><code>TAGS_CHINESE</code></td><td>&#22777; &#36149; &#21441; &#32902; &#20237; &#38470; &#26578; &#25420; &#29590; &#25342;</td></tr></tbody></table></div>
+<p>Other styles exist as well, such as emoji labels. The ones above are a good start.</p>
+
+<h2 id="layout-at-startup">Layout at startup</h2>
+<p>Set <code>THEME_LAYOUT</code> to a constant such as <code>LAYOUT_DWINDLE</code>, <code>LAYOUT_CENTER</code>,
+<code>LAYOUT_CFLOAT</code> or <code>LAYOUT_FLOAT</code>.</p>
+
+<aside class="tryit"><h2 id="try-it">Try it</h2><ol><li>Copy <code>dracula.h</code> to <code>mytheme.h</code>.</li><li>Change <code>THEME_TAGS</code> to <code>TAGS_ROMAN</code>.</li><li>Include it in <code>config.def.h</code>, run <code>rebuild</code> and restart.</li><li>Your tags now read I, II, III.</li></ol></aside>
+
+<div class="pager"><a class="prev" href="10-make-it-yours.html" rel="prev"><span class="dir">Previous</span>Lesson 10: Make it yours</a><a class="next" href="12-faq.html" rel="next"><span class="dir">Next</span>Lesson 12: FAQ</a></div>
+<footer class="site-footer">
+<p>Ohmychadwm and the Ohmychadwm Tweak Tool are free and open source. Questions and feedback:
+the comments on <a href="https://www.youtube.com/@ErikDubois" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a>.
+More about Kiro at <a href="https://kiroproject.be/" target="_blank" rel="noopener noreferrer">kiroproject.be<span class="sr-only"> (opens in a new tab)</span></a>; the code is on
+<a href="https://github.com/kirodubes" target="_blank" rel="noopener noreferrer">github.com/kirodubes<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+<p>Ohmychadwm is built on <a href="https://dwm.suckless.org" target="_blank" rel="noopener noreferrer">dwm<span class="sr-only"> (opens in a new tab)</span></a> and
+<a href="https://github.com/siduck/chadwm" target="_blank" rel="noopener noreferrer">chadwm<span class="sr-only"> (opens in a new tab)</span></a> by siduck, and was inspired by
+<a href="https://github.com/basecamp/omarchy" target="_blank" rel="noopener noreferrer">Omarchy<span class="sr-only"> (opens in a new tab)</span></a> by Basecamp.</p>
+<p>Support the work: <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">Ko-fi<span class="sr-only"> (opens in a new tab)</span></a>.
+No pressure; everything on this site stays free.</p>
+</footer>
+</main>
+</div>
+<div class="a11y">
+<button type="button" class="a11y-btn" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/></svg>
+</button>
+<div class="a11y-menu" id="a11y-menu" hidden>
+<p class="a11y-title">Accessibility</p>
+<button type="button" data-a11y-toggle="large" aria-pressed="false"><span>Larger text</span><span class="state">Off</span></button>
+<button type="button" data-a11y-toggle="contrast" aria-pressed="false"><span>High contrast</span><span class="state">Off</span></button>
+</div>
+</div>
+<script src="js/search-index.js?v=20261221v"></script>
+<script src="js/site.js?v=20261221v"></script>
+</body>
+</html>

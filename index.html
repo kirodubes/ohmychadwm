@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohmychadwm: a keyboard-driven X11 desktop, step by step</title>
+<meta name="description" content="A tutorial for Ohmychadwm, a complete keyboard-driven X11 desktop built on chadwm. From install to your own theme.">
+<meta name="theme-color" content="#1e1f29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohmychadwm tutorial">
+<meta property="og:title" content="Ohmychadwm: a keyboard-driven X11 desktop, step by step">
+<meta property="og:description" content="A tutorial for Ohmychadwm, a complete keyboard-driven X11 desktop built on chadwm. From install to your own theme.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=20261221v">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var p=localStorage.getItem('ohmychadwm-palette'),a=localStorage.getItem('ohmychadwm-accent');if(p==='auto'){p=matchMedia('(prefers-color-scheme: light)').matches?'light':'dracula';}if(p){d.setAttribute('data-palette',p);}if(localStorage.getItem('ohmychadwm-a11y-large')==='1'){d.classList.add('a11y-large');}if(localStorage.getItem('ohmychadwm-a11y-contrast')==='1'){d.classList.add('a11y-contrast');}if(a&&a!=='default'){d.setAttribute('data-accent',a);}}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html">Ohmychadwm</a>
+<button type="button" class="menu-btn" aria-controls="lessons" aria-expanded="false">Lessons</button>
+</header>
+<nav class="sidebar" id="lessons" aria-label="Lessons"><a class="brand" href="index.html">Ohmychadwm</a><p class="tag">A tutorial, one lesson at a time</p><div class="search" role="search"><label class="sr-only" for="site-search">Search the tutorial</label><input type="search" id="site-search" placeholder="Search" autocomplete="off" aria-controls="search-results"><p class="sr-only" id="search-status" aria-live="polite"></p><ul class="search-results" id="search-results" hidden></ul></div><ol><li><a href="index.html" aria-current="page"><span class="num">&#8962;</span><span>Home</span></a></li><li><a href="01-what-is-it.html"><span class="num">1</span><span>What is it?</span></a></li><li><a href="02-install.html"><span class="num">2</span><span>Install</span></a></li><li><a href="03-first-login.html"><span class="num">3</span><span>First login</span></a></li><li><a href="04-keys.html"><span class="num">4</span><span>The keys</span></a></li><li><a href="05-windows-and-tags.html"><span class="num">5</span><span>Windows and tags</span></a></li><li><a href="06-menu-and-launcher.html"><span class="num">6</span><span>Menu and launcher</span></a></li><li><a href="07-themes.html"><span class="num">7</span><span>Themes</span></a></li><li><a href="08-tweak-tool.html"><span class="num">8</span><span>The Tweak Tool</span></a></li><li><a href="09-wallpapers.html"><span class="num">9</span><span>Wallpapers</span></a></li><li><a href="10-make-it-yours.html"><span class="num">10</span><span>Make it yours</span></a></li><li><a href="11-your-own-theme.html"><span class="num">11</span><span>Your own theme</span></a></li><li><a href="12-faq.html"><span class="num">12</span><span>FAQ</span></a></li><li><a href="videos.html"><span class="num">13</span><span>Videos</span></a></li><li><a href="premium.html"><span class="num">+</span><span>Premium app</span></a></li></ol><a class="btn side-btn" href="https://ko-fi.com/s/cdd60dc23c" target="_blank" rel="noopener noreferrer">Get Premium on Ko-fi<span class="sr-only"> (opens in a new tab)</span></a><div class="prefs">
+<label for="pref-palette">Colours<select id="pref-palette">
+<option value="dracula">Dracula</option><option value="nord">Nord</option>
+<option value="midnight">Midnight</option><option value="light">Light</option>
+<option value="auto">Auto (system)</option></select></label>
+<label for="pref-accent">Accent<select id="pref-accent">
+<option value="default">Palette default</option><option value="purple">Purple</option>
+<option value="cyan">Cyan</option><option value="green">Green</option>
+<option value="pink">Pink</option><option value="orange">Orange</option>
+<option value="teal">Teal</option></select></label>
+</div></nav>
+<div class="main">
+<main class="content" id="top">
+
+<section class="hero">
+<p class="lesson-label">A tutorial</p>
+<h1>Ohmychadwm</h1>
+<p class="lead">A complete, keyboard-driven X11 desktop. Windows tile themselves, every key is documented,
+and the whole look can be changed with a menu, a settings app or one line of code.</p>
+<p><a class="btn" href="01-what-is-it.html">Start the tutorial</a>
+<a class="btn secondary" href="02-install.html">Jump to the install</a></p>
+</section>
+
+<figure><img src="assets/desktop/deck.webp" alt="The Ohmychadwm desktop: a code editor and a file manager tiled side by side under the top bar" loading="lazy" width="1280" height="720"><figcaption>The default look: bar on top, windows tiled next to each other.</figcaption></figure>
+
+<h2 id="what-is-ohmychadwm">What is Ohmychadwm?</h2>
+<p>Ohmychadwm is a complete desktop configuration built on <strong>chadwm</strong>, a fork of <strong>dwm</strong>
+(the Dynamic Window Manager). It is more than a window manager: it brings the status bar, the key bindings, the
+menus, the themes, the wallpapers and a settings app, all ready to use after the first login.</p>
+<p>It started from the ArcoLinux chadwm package and was inspired by Omarchy, the Hyprland setup by Basecamp, ported
+to X11. It runs on <strong>Kiro</strong> and on plain <strong>Arch Linux</strong>:
+<code>sudo pacman -S ohmychadwm</code> from the <code>nemesis_repo</code>.</p>
+
+<div class="cards">
+<div class="card"><h3 id="tiling">Tiling</h3><p>Windows arrange themselves. You choose from 13 layouts, and every window is one key press away.</p></div>
+<div class="card"><h3 id="keys-you-can-look-up">Keys you can look up</h3><p>Press <kbd>Super</kbd> + <kbd>Ctrl</kbd> + <kbd>S</kbd> for a searchable cheatsheet. QWERTY and AZERTY are both covered.</p></div>
+<div class="card"><h3 id="45-themes">45 themes</h3><p>Colours, bar position, tag labels and layout come as one theme. Switch from a menu, or make your own.</p></div>
+<div class="card"><h3 id="a-system-menu">A system menu</h3><p>One key opens a menu for looks, settings, updates and system actions, in 14 languages.</p></div>
+<div class="card"><h3 id="a-settings-app">A settings app</h3><p>The Ohmychadwm Tweak Tool sets themes, bar, wallpaper and display resolution without touching a file.</p></div>
+<div class="card"><h3 id="yours-to-change">Yours to change</h3><p>The configuration is plain C headers and shell scripts. Edit, rebuild, press one key to restart.</p></div>
+</div>
+
+<h2 id="the-parts">The parts</h2>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody><tr><td><strong>ohmychadwm</strong> (patched chadwm)</td><td>Tiling window manager. It manages the windows.</td></tr><tr><td><strong>slstatus</strong></td><td>Status bar. Shows time, CPU, RAM, network and more.</td></tr><tr><td><strong>sxhkd</strong></td><td>Keybinding daemon for the Super, Ctrl and Alt shortcuts.</td></tr><tr><td><strong>rofi</strong></td><td>App launcher and the hierarchical system menu.</td></tr><tr><td><strong>picom / fastcompmgr</strong></td><td>Compositor. Transparency and shadows.</td></tr><tr><td><strong>feh</strong></td><td>Sets the wallpaper.</td></tr><tr><td><strong>variety</strong></td><td>Fetches and rotates wallpapers.</td></tr><tr><td><strong>alacritty</strong></td><td>Terminal emulator.</td></tr><tr><td><strong>ohmychadwm-tweak-tool</strong></td><td>Settings app for themes, displays, the bar and the wallpaper.</td></tr></tbody></table></div>
+<p>Lesson 1 explains each of them and how they work together.</p>
+
+<h2 id="see-it">See it</h2>
+<div class="grid2"><figure><img src="assets/desktop/desktop-2.webp" alt="Ohmychadwm with a file manager, a media player and a calculator tiled in a grid" loading="lazy"><figcaption>Grid layout with three applications.</figcaption></figure><figure><img src="assets/desktop/spiral.webp" alt="Ohmychadwm in a light theme with the spiral layout, a file manager and a volume mixer" loading="lazy"><figcaption>A light theme with the spiral layout.</figcaption></figure><figure><img src="assets/desktop/tile-keys.webp" alt="Ohmychadwm in a light theme with the keybindings cheatsheet open next to a file manager" loading="lazy"><figcaption>The keybindings cheatsheet, one key away.</figcaption></figure><figure><img src="assets/desktop/desktop-1.webp" alt="Ohmychadwm with a web browser above a file manager and a terminal" loading="lazy"><figcaption>A browser, a file manager and a terminal.</figcaption></figure></div>
+
+<h2 id="who-is-it-for">Who is it for?</h2>
+<ul>
+<li>You like the idea of a tiling window manager but do not want to build a desktop from scratch.</li>
+<li>You use Arch Linux, or Kiro, and want a desktop that is complete after the install. Other Arch-based systems will
+likely work too. It needs a 64-bit PC and Xorg; see <a href="02-install.html">Before you start</a>.</li>
+<li>You want to learn by changing things. Nothing is hidden: the source of the window manager and the bar sits in your home folder.</li>
+<li>You prefer the keyboard, but still want a mouse and menus to fall back on while you learn.</li>
+</ul>
+<p>You do not need to write C. The Tweak Tool and the system menu cover the everyday changes. The code is there
+for the day you want more.</p>
+
+<h2 id="the-lessons">The lessons</h2>
+<p>Take them in order. Each one starts with what you can do after it, uses short steps, and ends with a "Try it" box.</p>
+<ol class="lessons-list">
+<li><a href="01-what-is-it.html"><span class="num">1</span><span><strong>What is it?</strong><span class="desc">Dwm, chadwm, Ohmychadwm and every part of the desktop</span></span></a></li><li><a href="02-install.html"><span class="num">2</span><span><strong>Install</strong><span class="desc">On Kiro, or on plain Arch Linux</span></span></a></li><li><a href="03-first-login.html"><span class="num">3</span><span><strong>First login</strong><span class="desc">The bar, the tags, the tray and the Tweak Tool</span></span></a></li><li><a href="04-keys.html"><span class="num">4</span><span><strong>The keys</strong><span class="desc">Ten keys first, then the full reference</span></span></a></li><li><a href="05-windows-and-tags.html"><span class="num">5</span><span><strong>Windows and tags</strong><span class="desc">Tiling, layouts, workspaces and floating</span></span></a></li><li><a href="06-menu-and-launcher.html"><span class="num">6</span><span><strong>Menu and launcher</strong><span class="desc">rofi, the system menu and its 13 languages</span></span></a></li><li><a href="07-themes.html"><span class="num">7</span><span><strong>Themes</strong><span class="desc">All 45 themes, and how to switch</span></span></a></li><li><a href="08-tweak-tool.html"><span class="num">8</span><span><strong>The Tweak Tool</strong><span class="desc">The settings app, page by page</span></span></a></li><li><a href="09-wallpapers.html"><span class="num">9</span><span><strong>Wallpapers</strong><span class="desc">feh, Variety and the shipped wallpapers</span></span></a></li><li><a href="10-make-it-yours.html"><span class="num">10</span><span><strong>Make it yours</strong><span class="desc">Edit, rebuild, restart</span></span></a></li><li><a href="11-your-own-theme.html"><span class="num">11</span><span><strong>Your own theme</strong><span class="desc">Copy a theme file, change it, rebuild</span></span></a></li><li><a href="12-faq.html"><span class="num">12</span><span><strong>FAQ</strong><span class="desc">Questions and troubleshooting</span></span></a></li><li><a href="videos.html"><span class="num">13</span><span><strong>Videos</strong><span class="desc">Every video, by lesson</span></span></a></li><li><a href="premium.html"><span class="num">+</span><span><strong>Premium app</strong><span class="desc">What the paid app adds, with screenshots</span></span></a></li>
+</ol>
+
+<h2 id="watch">Watch</h2>
+<p>Erik Dubois shows Ohmychadwm on <a href="https://www.youtube.com/@ErikDubois" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a>. The menu going through every
+language: <a href="https://youtu.be/y1r2-4HZCaM" target="_blank" rel="noopener noreferrer">Watch the Ohmychadwm menu in 14 languages<span class="sr-only"> (opens in a new tab)</span></a>.
+All 18 one-click looks of the Tweak Tool: <a href="https://www.youtube.com/watch?v=9QLOKCNtryg" target="_blank" rel="noopener noreferrer">Watch all 18 looks<span class="sr-only"> (opens in a new tab)</span></a>.
+See <a href="videos.html">all videos by lesson</a>.</p>
+
+<div class="pager"><span class="spacer"></span><a class="next" href="01-what-is-it.html" rel="next"><span class="dir">Next</span>Lesson 1: What is it?</a></div>
+<footer class="site-footer">
+<p>Ohmychadwm and the Ohmychadwm Tweak Tool are free and open source. Questions and feedback:
+the comments on <a href="https://www.youtube.com/@ErikDubois" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a>.
+More about Kiro at <a href="https://kiroproject.be/" target="_blank" rel="noopener noreferrer">kiroproject.be<span class="sr-only"> (opens in a new tab)</span></a>; the code is on
+<a href="https://github.com/kirodubes" target="_blank" rel="noopener noreferrer">github.com/kirodubes<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+<p>Ohmychadwm is built on <a href="https://dwm.suckless.org" target="_blank" rel="noopener noreferrer">dwm<span class="sr-only"> (opens in a new tab)</span></a> and
+<a href="https://github.com/siduck/chadwm" target="_blank" rel="noopener noreferrer">chadwm<span class="sr-only"> (opens in a new tab)</span></a> by siduck, and was inspired by
+<a href="https://github.com/basecamp/omarchy" target="_blank" rel="noopener noreferrer">Omarchy<span class="sr-only"> (opens in a new tab)</span></a> by Basecamp.</p>
+<p>Support the work: <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">Ko-fi<span class="sr-only"> (opens in a new tab)</span></a>.
+No pressure; everything on this site stays free.</p>
+</footer>
+</main>
+</div>
+<div class="a11y">
+<button type="button" class="a11y-btn" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/></svg>
+</button>
+<div class="a11y-menu" id="a11y-menu" hidden>
+<p class="a11y-title">Accessibility</p>
+<button type="button" data-a11y-toggle="large" aria-pressed="false"><span>Larger text</span><span class="state">Off</span></button>
+<button type="button" data-a11y-toggle="contrast" aria-pressed="false"><span>High contrast</span><span class="state">Off</span></button>
+</div>
+</div>
+<script src="js/search-index.js?v=20261221v"></script>
+<script src="js/site.js?v=20261221v"></script>
+</body>
+</html>

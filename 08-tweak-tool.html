@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8: The Tweak Tool | Ohmychadwm tutorial</title>
+<meta name="description" content="The Ohmychadwm Tweak Tool page by page: themes, bar, wallpaper, displays, updates and status.">
+<meta name="theme-color" content="#1e1f29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ohmychadwm tutorial">
+<meta property="og:title" content="Lesson 8: The Tweak Tool | Ohmychadwm tutorial">
+<meta property="og:description" content="The Ohmychadwm Tweak Tool page by page: themes, bar, wallpaper, displays, updates and status.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v=20261221v">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');try{var p=localStorage.getItem('ohmychadwm-palette'),a=localStorage.getItem('ohmychadwm-accent');if(p==='auto'){p=matchMedia('(prefers-color-scheme: light)').matches?'light':'dracula';}if(p){d.setAttribute('data-palette',p);}if(localStorage.getItem('ohmychadwm-a11y-large')==='1'){d.classList.add('a11y-large');}if(localStorage.getItem('ohmychadwm-a11y-contrast')==='1'){d.classList.add('a11y-contrast');}if(a&&a!=='default'){d.setAttribute('data-accent',a);}}catch(e){}})();</script>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html">Ohmychadwm</a>
+<button type="button" class="menu-btn" aria-controls="lessons" aria-expanded="false">Lessons</button>
+</header>
+<nav class="sidebar" id="lessons" aria-label="Lessons"><a class="brand" href="index.html">Ohmychadwm</a><p class="tag">A tutorial, one lesson at a time</p><div class="search" role="search"><label class="sr-only" for="site-search">Search the tutorial</label><input type="search" id="site-search" placeholder="Search" autocomplete="off" aria-controls="search-results"><p class="sr-only" id="search-status" aria-live="polite"></p><ul class="search-results" id="search-results" hidden></ul></div><ol><li><a href="index.html"><span class="num">&#8962;</span><span>Home</span></a></li><li><a href="01-what-is-it.html"><span class="num">1</span><span>What is it?</span></a></li><li><a href="02-install.html"><span class="num">2</span><span>Install</span></a></li><li><a href="03-first-login.html"><span class="num">3</span><span>First login</span></a></li><li><a href="04-keys.html"><span class="num">4</span><span>The keys</span></a></li><li><a href="05-windows-and-tags.html"><span class="num">5</span><span>Windows and tags</span></a></li><li><a href="06-menu-and-launcher.html"><span class="num">6</span><span>Menu and launcher</span></a></li><li><a href="07-themes.html"><span class="num">7</span><span>Themes</span></a></li><li><a href="08-tweak-tool.html" aria-current="page"><span class="num">8</span><span>The Tweak Tool</span></a></li><li><a href="09-wallpapers.html"><span class="num">9</span><span>Wallpapers</span></a></li><li><a href="10-make-it-yours.html"><span class="num">10</span><span>Make it yours</span></a></li><li><a href="11-your-own-theme.html"><span class="num">11</span><span>Your own theme</span></a></li><li><a href="12-faq.html"><span class="num">12</span><span>FAQ</span></a></li><li><a href="videos.html"><span class="num">13</span><span>Videos</span></a></li><li><a href="premium.html"><span class="num">+</span><span>Premium app</span></a></li></ol><a class="btn side-btn" href="https://ko-fi.com/s/cdd60dc23c" target="_blank" rel="noopener noreferrer">Get Premium on Ko-fi<span class="sr-only"> (opens in a new tab)</span></a><div class="prefs">
+<label for="pref-palette">Colours<select id="pref-palette">
+<option value="dracula">Dracula</option><option value="nord">Nord</option>
+<option value="midnight">Midnight</option><option value="light">Light</option>
+<option value="auto">Auto (system)</option></select></label>
+<label for="pref-accent">Accent<select id="pref-accent">
+<option value="default">Palette default</option><option value="purple">Purple</option>
+<option value="cyan">Cyan</option><option value="green">Green</option>
+<option value="pink">Pink</option><option value="orange">Orange</option>
+<option value="teal">Teal</option></select></label>
+</div></nav>
+<div class="main">
+<main class="content" id="top">
+<p class="lesson-label">Lesson 8</p><h1>The Tweak Tool</h1><p class="goal"><strong>After this lesson you can</strong> change the look, the bar, the wallpaper and the screen resolution without editing a file.</p>
+<p>The Ohmychadwm Tweak Tool is a settings window for the common things. You do not edit any file. Open it with
+<kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd>, from the menu, or in a terminal:</p>
+<div class="codeblock"><pre><code>ohmychadwm-tweak-tool</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>The short names <code>ott</code> and <code>oma</code> work as well. To open one page directly:</p>
+<div class="codeblock"><pre><code>ohmychadwm-tweak-tool --page themes</code></pre><button type="button" class="copy-btn" aria-label="Copy to clipboard">Copy</button></div>
+<p>The pages are <code>themes</code>, <code>bar</code>, <code>wallpaper</code>, <code>displays</code>,
+<code>update</code> and <code>status</code>. Press <kbd>Ctrl</kbd> + <kbd>F</kbd> to search all settings.</p>
+
+<h2 id="page-by-page">Page by page</h2>
+<h3 id="themes">Themes</h3>
+<p>Eighteen looks as pictures. One click sets the wallpaper, the bar theme with its colours and window border,
+the border width, the bar at the top or bottom, the GTK theme with light or dark, the icons and the cursor.
+You can also set the login screen wallpaper. Ohmychadwm restarts by itself, with a spinner while it works. A look
+whose parts are not installed is greyed out. On plain Arch, an <strong>Install what's missing</strong> button
+appears here.</p>
+<figure><img src="assets/tweak-tool/themes.webp" alt="The Themes page of the Ohmychadwm Tweak Tool with a grid of look previews" loading="lazy"><figcaption>Themes.</figcaption></figure>
+
+<h3 id="bar-windows">Bar &amp; windows</h3>
+<p>Bar theme, bar font, window border, gaps, smart gaps, bar at the top or bottom, the system tray and bar
+autohide. The tool changes the config and rebuilds for you. <strong>Kiro default</strong> loads the bar that Kiro ships.</p>
+<figure><img src="assets/tweak-tool/bar.webp" alt="The Bar and windows page of the Tweak Tool" loading="lazy"><figcaption>Bar and windows.</figcaption></figure>
+
+<h3 id="wallpaper">Wallpaper</h3>
+<p>Ohmychadwm wallpapers, Variety downloads and favourites, or any folder. There is a preview, a fill mode, and
+Previous and Next through Variety.</p>
+<figure><img src="assets/tweak-tool/wallpaper.webp" alt="The Wallpaper page of the Tweak Tool with a preview" loading="lazy"><figcaption>Wallpaper.</figcaption></figure>
+
+<h3 id="displays">Displays</h3>
+<p>Resolution and refresh rate of every display that is on. A change applies at once. Keep it within 15 seconds
+or the old layout comes back.</p>
+<figure><img src="assets/tweak-tool/displays.webp" alt="The Displays page of the Tweak Tool" loading="lazy"><figcaption>Displays.</figcaption></figure>
+
+<h3 id="update-news">Update &amp; News</h3>
+<p>Shows the updates that are waiting. <strong>Update now</strong> opens <code>sudo pacman -Syu</code> in a terminal.
+<strong>Restart now</strong> appears after a new kernel. The latest Kiro news is below.</p>
+<figure><img src="assets/tweak-tool/update.webp" alt="The Update and News page of the Tweak Tool" loading="lazy"><figcaption>Update and News.</figcaption></figure>
+
+<h3 id="status">Status</h3>
+<p>Session, config, the bar build and the tools each page needs. It is also where you choose the language of the
+app. The app is translated into the same 14 languages as the menu.</p>
+
+<aside class="note"><h3 id="want-more-premium">Want more? Premium</h3><p>The greyed pages below the free ones belong to Kiro TWM Tweak Tool Premium, a paid extra with more looks and more settings pages. Everything in this lesson is free. See <a href="premium.html">what Premium adds</a>, or <a href="https://ko-fi.com/s/cdd60dc23c" target="_blank" rel="noopener noreferrer">get it on Ko-fi<span class="sr-only"> (opens in a new tab)</span></a>.</p></aside>
+
+<h2 id="safe-by-design">Safe by design</h2>
+<ul>
+<li>Before the tool changes a file for the first time, it keeps a copy of the original as <code>&lt;file&gt;.oma-bak</code>.</li>
+<li>It asks for your password once per Apply, and only for the few changes that need root.</li>
+<li>The bar is part of the window manager. After a change the tool rebuilds it. If it cannot restart for you,
+press <kbd>Super</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>.</li>
+</ul>
+
+<h2 id="if-pacman-asks-about-ohmychadwm-appearance">If pacman asks about ohmychadwm-appearance</h2>
+<p>The Tweak Tool replaced the older Ohmychadwm Appearance. When pacman asks to replace it, answer <strong>Y</strong>.</p>
+
+<h2 id="watch-the-videos">Watch the videos</h2>
+<div class="video-card"><span class="play" aria-hidden="true"></span><div><span class="vlabel">Video</span><span class="vtitle">Kiro 189: Ohmychadwm Tweak Tool, 45 themes, one-click wallpapers and dual-monitor setup</span></div><a class="btn" href="https://www.youtube.com/watch?v=5CCBom17CaQ" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a><iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/5CCBom17CaQ" title="Kiro 189: Ohmychadwm Tweak Tool, 45 themes, one-click wallpapers and dual-monitor setup" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="video-card"><span class="play" aria-hidden="true"></span><div><span class="vlabel">Video</span><span class="vtitle">Kiro 228: Ohmychadwm Tweak Tool themes, one click sets wallpaper, borders, icons, cursor and login <span class="vlen">(3:46)</span></span></div><a class="btn" href="https://www.youtube.com/watch?v=FaowtFZ49vw" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only"> (opens in a new tab)</span></a><iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/FaowtFZ49vw" title="Kiro 228: Ohmychadwm Tweak Tool themes, one click sets wallpaper, borders, icons, cursor and login" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+
+<aside class="tryit"><h2 id="try-it">Try it</h2><ol><li>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>H</kbd>.</li><li>Open Themes and click a look you like.</li><li>Wait for the spinner. Then open Bar &amp; windows and move the bar to the bottom.</li><li>Open Status and see which tools are found.</li></ol></aside>
+
+<div class="pager"><a class="prev" href="07-themes.html" rel="prev"><span class="dir">Previous</span>Lesson 7: Themes</a><a class="next" href="09-wallpapers.html" rel="next"><span class="dir">Next</span>Lesson 9: Wallpapers</a></div>
+<footer class="site-footer">
+<p>Ohmychadwm and the Ohmychadwm Tweak Tool are free and open source. Questions and feedback:
+the comments on <a href="https://www.youtube.com/@ErikDubois" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a>.
+More about Kiro at <a href="https://kiroproject.be/" target="_blank" rel="noopener noreferrer">kiroproject.be<span class="sr-only"> (opens in a new tab)</span></a>; the code is on
+<a href="https://github.com/kirodubes" target="_blank" rel="noopener noreferrer">github.com/kirodubes<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+<p>Ohmychadwm is built on <a href="https://dwm.suckless.org" target="_blank" rel="noopener noreferrer">dwm<span class="sr-only"> (opens in a new tab)</span></a> and
+<a href="https://github.com/siduck/chadwm" target="_blank" rel="noopener noreferrer">chadwm<span class="sr-only"> (opens in a new tab)</span></a> by siduck, and was inspired by
+<a href="https://github.com/basecamp/omarchy" target="_blank" rel="noopener noreferrer">Omarchy<span class="sr-only"> (opens in a new tab)</span></a> by Basecamp.</p>
+<p>Support the work: <a href="https://www.patreon.com/c/kiroproject" target="_blank" rel="noopener noreferrer">Patreon<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://ko-fi.com/erikdubois" target="_blank" rel="noopener noreferrer">Ko-fi<span class="sr-only"> (opens in a new tab)</span></a>.
+No pressure; everything on this site stays free.</p>
+</footer>
+</main>
+</div>
+<div class="a11y">
+<button type="button" class="a11y-btn" data-a11y-menu aria-label="Accessibility options" aria-haspopup="true" aria-expanded="false" aria-controls="a11y-menu">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 110 4 2 2 0 010-4zm9 5.25a1 1 0 01-.757 1.71l-4.243.708V12l1.94 6.34a1 1 0 11-1.92.56L14.25 13.5h-4.5l-1.77 5.4a1 1 0 11-1.92-.56L8 12V9.668L3.757 8.96A1 1 0 014 7.25l5.5.917a15 15 0 005 0L21 7.25z"/></svg>
+</button>
+<div class="a11y-menu" id="a11y-menu" hidden>
+<p class="a11y-title">Accessibility</p>
+<button type="button" data-a11y-toggle="large" aria-pressed="false"><span>Larger text</span><span class="state">Off</span></button>
+<button type="button" data-a11y-toggle="contrast" aria-pressed="false"><span>High contrast</span><span class="state">Off</span></button>
+</div>
+</div>
+<script src="js/search-index.js?v=20261221v"></script>
+<script src="js/site.js?v=20261221v"></script>
+</body>
+</html>
