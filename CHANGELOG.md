@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.21
+
+### What Changed
+- **Tutorial website online:** https://kirodubes.github.io/ohmychadwm/index.html, linked from CLAUDE.md.
+
+### Technical Details
+- GitHub Pages serves the orphan `gh-pages` branch; `main` (the package source) holds no site files.
+
+### Files Modified
+- `CLAUDE.md`, `CHANGELOG.md`
+
 ## 2026.12.20
 
 ### What Changed

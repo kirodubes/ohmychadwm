@@ -6,6 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **ohmychadwm** is an X11 desktop environment built on chadwm (a patched dwm fork). It ships as the `ohmychadwm` package from the Nemesis repo. The repo contains: compiled C source for the WM and status bar, bash scripts, config files, and 43 color themes. It is deployed by copying `/etc/skel/.config/ohmychadwm/` to `~/.config/ohmychadwm/` on first login.
 
+**Tutorial website:** https://kirodubes.github.io/ohmychadwm/index.html — served from this repo's `gh-pages`
+branch (never put site files on `main`). Source and deploy steps: `~/KIRO-SPECIAL/ohmychadwm-website/` (its CLAUDE.md).
+
 ## Build commands
 
 All builds happen inside the config directories, not the repo root.
