@@ -385,7 +385,7 @@ SCENARIOS = [
         lambda h: _qwerty_again(h),
     ),
     (
-        "Default terminal, then editor and browser: menu.conf keeps all three",
+        "Default terminal, then editor and browser: menu.conf keeps all three, Super+Shift+B opens the browser",
         [
             ("Setup", "Defaults", "Terminal", "alacritty"),
             ("Setup", "Defaults", "Editor", "code"),
@@ -405,7 +405,11 @@ SCENARIOS = [
 
 def _saved_defaults(home: Path) -> bool | str:
     saved = (home / ".config/ohmychadwm/menu.conf").read_text().split()
-    return saved == ["TERMINAL=alacritty", "EDITOR=code", "BROWSER=firefox"] or f"menu.conf holds {saved}"
+    if saved != ["TERMINAL=alacritty", "EDITOR=code", "BROWSER=firefox"]:
+        return f"menu.conf holds {saved}"
+    keys = (home / ".config/ohmychadwm/sxhkd/sxhkdrc").read_text()
+    opens_firefox = re.search(r"^super \+ shift \+ b\n\s+firefox$", keys, re.MULTILINE)
+    return bool(opens_firefox) or "Super+Shift+B does not open firefox"
 
 
 def _set_netspeed_iface(home: Path, iface: str) -> None:

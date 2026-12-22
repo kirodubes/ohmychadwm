@@ -5,13 +5,16 @@
 ### What Changed
 - **Setup › Defaults keeps every choice.** After choosing a default terminal, a default editor or browser chosen later was announced
   as set but not saved, so the menu kept using the old one.
+- **A default browser now changes Super+Shift+B, the browser key.** The menu said "Super+W updated", but Super+W closes a window and
+  no key was changed. The message is updated in all 13 languages.
 
 ### Technical Details
 - `sed -i … || echo …` never reached the `echo` once `menu.conf` existed, because sed also succeeds without a match. The new
   `_save_default` replaces the line or adds it. `tests/menu_crawl.py` has a scenario that sets all three in one home.
 
 ### Files Modified
-- `etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh`, `tests/menu_crawl.py`, `CHANGELOG.md`
+- `etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh`, `tests/menu_crawl.py`, `po/`,
+  `etc/skel/.config/ohmychadwm/menu/locale/`, `CHANGELOG.md`
 
 ## 2026.12.21
 

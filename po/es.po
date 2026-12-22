@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ohmychadwm-menu\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 05:37+0100\n"
+"POT-Creation-Date: 2026-12-22 09:43+0100\n"
 "PO-Revision-Date: 2026-11-02 07:39+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Spanish\n"
@@ -76,7 +76,7 @@ msgid "Removing $name…"
 msgstr "Eliminando $name…"
 
 #: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:259
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1985
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1990
 msgid "Learn"
 msgstr "Aprender"
 
@@ -93,7 +93,7 @@ msgid "Building the man page index (first run)…"
 msgstr "Creando el índice de las páginas man (primera vez)…"
 
 #: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:281
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1986
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1991
 msgid "Trigger"
 msgstr "Activar"
 
@@ -249,7 +249,7 @@ msgid "Enabled (10 min)"
 msgstr "Activado (10 min)"
 
 #: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:454
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1984
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1989
 msgid "Appearance"
 msgstr "Apariencia"
 
@@ -812,12 +812,12 @@ msgid "Wallpaper set to “$name”"
 msgstr "Fondo de pantalla cambiado a «$name»"
 
 #: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1345
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1987
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1992
 msgid "Setup"
 msgstr "Configurar"
 
 #: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1347
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1825
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1830
 msgid "Keyboard"
 msgstr "Teclado"
 
@@ -987,20 +987,20 @@ msgid "Installing “${pkg}” failed"
 msgstr "Falló la instalación de «${pkg}»"
 
 #: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1561
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1654
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1674
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1659
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1679
 msgid "Terminal"
 msgstr "Terminal"
 
 #: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1562
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1651
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1689
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1656
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1694
 msgid "Editor"
 msgstr "Editor"
 
 #: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1563
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1649
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1702
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1654
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1707
 msgid "Browser"
 msgstr "Navegador"
 
@@ -1008,230 +1008,230 @@ msgstr "Navegador"
 msgid "Shell"
 msgstr "Shell"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1576
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1587
 msgid "Terminal…"
 msgstr "Terminal…"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1587
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1596
 #, sh-format
 msgid "Default terminal set to ${chosen} — Super+T updated"
 msgstr "Terminal predeterminada: ${chosen}; Super+T actualizado"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1593
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1602
 msgid "Editor…"
 msgstr "Editor…"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1610
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1617
 #, sh-format
 msgid "Default editor set to ${chosen} — Super+E updated"
 msgstr "Editor predeterminado: ${chosen}; Super+E actualizado"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1616
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1623
 msgid "Browser…"
 msgstr "Navegador…"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1627
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1632
 #, sh-format
-msgid "Default browser set to ${chosen} — Super+W updated"
-msgstr "Navegador predeterminado: ${chosen}; Super+W actualizado"
+msgid "Default browser set to ${chosen} — Super+Shift+B updated"
+msgstr "Navegador predeterminado: ${chosen}; Super+Shift+B actualizado"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1646
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1785
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1651
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1790
 msgid "Package"
 msgstr "Paquete"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1647
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1652
 msgid "AUR package"
 msgstr "Paquete del AUR"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1648
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1737
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1653
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1742
 msgid "AI tools"
 msgstr "Herramientas de IA"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1650
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1713
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1786
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1795
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1655
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1718
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1791
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1800
 msgid "Dev environment"
 msgstr "Entorno de desarrollo"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1652
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1768
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1657
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1773
 msgid "Extras"
 msgstr "Extras"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1653
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1755
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1658
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1760
 msgid "Gaming"
 msgstr "Juegos"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1656
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1988
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1661
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1993
 msgid "Install"
 msgstr "Instalar"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1717
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1722
 msgid "Log out and back in so the docker group takes effect."
 msgstr "Cierra sesión y vuelve a entrar para que el grupo docker surta efecto."
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1729
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1734
 #, sh-printf-format
 msgid "Done. Start it with: %s"
 msgstr "Listo. Inícialo con: %s"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1730
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1735
 msgid "Ollama is running. Try: ollama run llama3"
 msgstr "Ollama se está ejecutando. Prueba: ollama run llama3"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1784
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1989
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1789
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1994
 msgid "Remove"
 msgstr "Eliminar"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1808
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1990
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1813
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1995
 msgid "Update"
 msgstr "Actualizar"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1809
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1814
 msgid "Full update"
 msgstr "Actualización completa"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1810
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1815
 msgid "AUR packages"
 msgstr "Paquetes del AUR"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1811
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1832
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1816
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1837
 msgid "Process"
 msgstr "Proceso"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1812
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1841
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1817
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1846
 msgid "Hardware"
 msgstr "Hardware"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1835
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1840
 msgid "Sxhkd restarted"
 msgstr "Sxhkd reiniciado"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1842
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1847
 msgid "Audio (PipeWire)"
 msgstr "Audio (PipeWire)"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1843
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1848
 msgid "Audio (PulseAudio)"
 msgstr "Audio (PulseAudio)"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1862
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1867
 msgid "Picom restarted"
 msgstr "Picom reiniciado"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1873
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1878
 msgid "Fastcompmgr restarted"
 msgstr "Fastcompmgr reiniciado"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1877
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1882
 msgid "PipeWire restarted"
 msgstr "PipeWire reiniciado"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1882
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1887
 msgid "PulseAudio restarted"
 msgstr "PulseAudio reiniciado"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1891
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1896
 msgid "Lock"
 msgstr "Bloquear"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1892
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1897
 msgid "Logout"
 msgstr "Cerrar sesión"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1893
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1898
 msgid "Suspend"
 msgstr "Suspender"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1896
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1901
 msgid "Hibernate"
 msgstr "Hibernar"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1898
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1903
 msgid "Reboot"
 msgstr "Reiniciar"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1899
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1904
 msgid "Shutdown"
 msgstr "Apagar"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1902
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1939
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1992
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1907
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1944
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1997
 msgid "System"
 msgstr "Sistema"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1917
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1922
 msgid "Logout script not found"
 msgstr "No se encontró el script de cierre de sesión"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1929
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1934
 msgid "No screen locker found. Install slock or i3lock."
 msgstr "No se encontró un bloqueador de pantalla. Instala slock o i3lock."
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1941
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1946
 msgid "Disk overview"
 msgstr "Resumen de discos"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1942
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1947
 msgid "Disk explorer"
 msgstr "Explorador de disco"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1943
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1948
 msgid "Temperatures"
 msgstr "Temperaturas"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1945
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1950
 msgid "Battery"
 msgstr "Batería"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1946
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1962
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1951
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1967
 msgid "Logs"
 msgstr "Registros"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1948
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1991
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1953
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1996
 msgid "Info"
 msgstr "Información"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1953
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1958
 msgid ""
 "Install the sensors first: sudo pacman -S lm_sensors && sudo sensors-detect"
 msgstr ""
 "Instala primero los sensores: sudo pacman -S lm_sensors && sudo sensors-"
 "detect"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1963
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1968
 msgid "System log"
 msgstr "Registro del sistema"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1964
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1969
 msgid "Boot log"
 msgstr "Registro de arranque"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1965
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1970
 msgid "Errors only"
 msgstr "Solo errores"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1966
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1971
 msgid "Kernel (dmesg)"
 msgstr "Kernel (dmesg)"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1967
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1972
 msgid "Follow live"
 msgstr "Seguir en vivo"
 
-#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1983
+#: etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh:1988
 msgid "Apps"
 msgstr "Aplicaciones"
 

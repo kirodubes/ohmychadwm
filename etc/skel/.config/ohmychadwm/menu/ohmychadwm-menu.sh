@@ -1623,13 +1623,13 @@ _set_default_browser() {
     chosen=$(echo -e "$browsers" | rofi -dmenu -p "$(_t "Browser…")" -width "$MENU_WIDTH" 2>/dev/null) || return 1
     _ensure_installed "$chosen" || return 1
     _save_default BROWSER "$chosen"
-    # update super + w keybinding in sxhkdrc
+    # update super + shift + b keybinding in sxhkdrc (Super+W closes a window)
     local sxhkdrc="${OHMYCHADWM_CONFIG}/sxhkd/sxhkdrc"
     if [[ -f "$sxhkdrc" ]]; then
-        sed -i '/^super + w$/{n; s|.*|    '"${chosen}"'|}' "$sxhkdrc"
+        sed -i '/^super + shift + b$/{n; s|.*|    '"${chosen}"'|}' "$sxhkdrc"
         sleep 0.2 && pkill -USR1 sxhkd 2>/dev/null
     fi
-    notify-send "ohmychadwm" "$(_tf 'Default browser set to ${chosen} — Super+W updated')"
+    notify-send "ohmychadwm" "$(_tf 'Default browser set to ${chosen} — Super+Shift+B updated')"
 }
 
 # ---------------------------------------------------------------------------
