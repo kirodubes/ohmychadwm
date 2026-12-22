@@ -385,6 +385,15 @@ SCENARIOS = [
         lambda h: _qwerty_again(h),
     ),
     (
+        "Default terminal, then editor and browser: menu.conf keeps all three",
+        [
+            ("Setup", "Defaults", "Terminal", "alacritty"),
+            ("Setup", "Defaults", "Editor", "code"),
+            ("Setup", "Defaults", "Browser", "firefox"),
+        ],
+        lambda h: _saved_defaults(h),
+    ),
+    (
         "Net download speed uses this machine's network interface",
         [("Appearance", "Bar", "Status modules", "✗ Net download speed")],
         lambda h: _netspeed_iface(h),
@@ -392,6 +401,11 @@ SCENARIOS = [
         lambda h: _set_netspeed_iface(h, "bogus0"),
     ),
 ]
+
+
+def _saved_defaults(home: Path) -> bool | str:
+    saved = (home / ".config/ohmychadwm/menu.conf").read_text().split()
+    return saved == ["TERMINAL=alacritty", "EDITOR=code", "BROWSER=firefox"] or f"menu.conf holds {saved}"
 
 
 def _set_netspeed_iface(home: Path, iface: str) -> None:

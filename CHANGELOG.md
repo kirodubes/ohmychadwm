@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.22
+
+### What Changed
+- **Setup › Defaults keeps every choice.** After choosing a default terminal, a default editor or browser chosen later was announced
+  as set but not saved, so the menu kept using the old one.
+
+### Technical Details
+- `sed -i … || echo …` never reached the `echo` once `menu.conf` existed, because sed also succeeds without a match. The new
+  `_save_default` replaces the line or adds it. `tests/menu_crawl.py` has a scenario that sets all three in one home.
+
+### Files Modified
+- `etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh`, `tests/menu_crawl.py`, `CHANGELOG.md`
+
 ## 2026.12.21
 
 ### What Changed

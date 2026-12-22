@@ -1570,14 +1570,23 @@ show_defaults_menu() {
     esac
 }
 
+# Save NAME=value in menu.conf: replace the line, or add it when it is not there yet
+_save_default() {
+    local conf="${OHMYCHADWM_CONFIG}/menu.conf"
+    mkdir -p "${OHMYCHADWM_CONFIG}"
+    if grep -q "^$1=" "$conf" 2>/dev/null; then
+        sed -i "s|^$1=.*|$1=$2|" "$conf"
+    else
+        echo "$1=$2" >> "$conf"
+    fi
+}
+
 _set_default_terminal() {
     local terminals="alacritty\nghostty\nkitty\nxterm\nurxvt"
     local chosen
     chosen=$(echo -e "$terminals" | rofi -dmenu -p "$(_t "Terminal…")" -width "$MENU_WIDTH" 2>/dev/null) || return 1
     _ensure_installed "$chosen" || return 1
-    mkdir -p "${OHMYCHADWM_CONFIG}"
-    sed -i "s|^TERMINAL=.*|TERMINAL=${chosen}|" "${OHMYCHADWM_CONFIG}/menu.conf" 2>/dev/null || \
-        echo "TERMINAL=${chosen}" >> "${OHMYCHADWM_CONFIG}/menu.conf"
+    _save_default TERMINAL "$chosen"
     # update super + t keybinding in sxhkdrc
     local sxhkdrc="${OHMYCHADWM_CONFIG}/sxhkd/sxhkdrc"
     if [[ -f "$sxhkdrc" ]]; then
@@ -1592,9 +1601,7 @@ _set_default_editor() {
     local chosen
     chosen=$(echo -e "$editors" | rofi -dmenu -p "$(_t "Editor…")" -width "$MENU_WIDTH" 2>/dev/null) || return 1
     _ensure_installed "$chosen" || return 1
-    mkdir -p "${OHMYCHADWM_CONFIG}"
-    sed -i "s|^EDITOR=.*|EDITOR=${chosen}|" "${OHMYCHADWM_CONFIG}/menu.conf" 2>/dev/null || \
-        echo "EDITOR=${chosen}" >> "${OHMYCHADWM_CONFIG}/menu.conf"
+    _save_default EDITOR "$chosen"
     # update super + e keybinding in sxhkdrc
     # terminal editors must be wrapped in a terminal emulator
     local launch
@@ -1615,9 +1622,7 @@ _set_default_browser() {
     local chosen
     chosen=$(echo -e "$browsers" | rofi -dmenu -p "$(_t "Browser…")" -width "$MENU_WIDTH" 2>/dev/null) || return 1
     _ensure_installed "$chosen" || return 1
-    mkdir -p "${OHMYCHADWM_CONFIG}"
-    sed -i "s|^BROWSER=.*|BROWSER=${chosen}|" "${OHMYCHADWM_CONFIG}/menu.conf" 2>/dev/null || \
-        echo "BROWSER=${chosen}" >> "${OHMYCHADWM_CONFIG}/menu.conf"
+    _save_default BROWSER "$chosen"
     # update super + w keybinding in sxhkdrc
     local sxhkdrc="${OHMYCHADWM_CONFIG}/sxhkd/sxhkdrc"
     if [[ -f "$sxhkdrc" ]]; then
