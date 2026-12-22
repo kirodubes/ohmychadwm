@@ -241,7 +241,7 @@ ctrl + alt + p
 ctrl + alt + m
      mintstick -m iso
 
-ctrl + alt + ,
+ctrl + alt + comma
      mintstick -m iso
 
 #Pulse Audio Control

@@ -7,6 +7,7 @@
   as set but not saved, so the menu kept using the old one.
 - **A default browser now changes Super+Shift+B, the browser key.** The menu said "Super+W updated", but Super+W closes a window and
   no key was changed. The message is updated in all 13 languages.
+- **Ctrl+Alt+comma opens Mintstick again.** The key file said `,`, which sxhkd does not know as a key name; it is called `comma`.
 
 ### Technical Details
 - `sed -i … || echo …` never reached the `echo` once `menu.conf` existed, because sed also succeeds without a match. The new
@@ -15,6 +16,7 @@
 ### Files Modified
 - `etc/skel/.config/ohmychadwm/menu/ohmychadwm-menu.sh`, `tests/menu_crawl.py`, `po/`,
   `etc/skel/.config/ohmychadwm/menu/locale/`, `CHANGELOG.md`
+- `etc/skel/.config/ohmychadwm/sxhkd/sxhkdrc`, `etc/skel/.config/ohmychadwm/keybindings*.txt`
 
 ## 2026.12.21
 

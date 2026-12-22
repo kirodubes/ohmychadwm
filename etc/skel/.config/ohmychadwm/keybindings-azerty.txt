@@ -54,7 +54,7 @@
   ctrl + alt + p          pamac-manager
   ctrl + alt + i          kiro-iso-builder
   ctrl + alt + m          mintstick -m iso
-  ctrl + alt + ,          mintstick -m iso
+  ctrl + alt + comma      mintstick -m iso
   ctrl + shift + Escape   xfce4-taskmanager
   alt + F2                xfce4-appfinder (collapsed)
   alt + F3                xfce4-appfinder
