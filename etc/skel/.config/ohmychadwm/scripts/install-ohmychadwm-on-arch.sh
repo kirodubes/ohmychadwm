@@ -165,7 +165,7 @@ OPTIONAL_OFFICIAL_PKGS=(
     xfce4-power-manager
     xfce4-clipman-plugin
     blueberry
-    snixembed
+    pasystray
     arandr
     xcolor
     xdotool
@@ -178,7 +178,6 @@ OPTIONAL_OFFICIAL_PKGS=(
 
 CHAOTIC_OR_AUR_LIKE_PKGS=(
     fastcompmgr
-    volctl
     pamac-aur
     yay
     brave-bin

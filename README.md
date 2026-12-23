@@ -50,7 +50,7 @@ Optional: the tray apps that `run.sh` starts when they are installed:
 sudo pacman -S network-manager-applet xfce4-power-manager xfce4-notifyd flameshot numlockx
 ```
 
-`blueberry`, `volctl` (with `snixembed`) and `fastcompmgr-git` come from the AUR on plain Arch.
+`pasystray`, the volume icon, comes with the package. `blueberry` and `fastcompmgr-git` come from the AUR on plain Arch.
 `pacman -Si ohmychadwm` lists every optional package with what it is for.
 
 ---

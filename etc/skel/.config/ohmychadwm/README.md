@@ -40,7 +40,7 @@ sudo pacman -S base-devel libx11 libxft libxinerama imlib2 \
 yay -S ttf-jetbrains-mono-nerd
 
 # Optional but recommended
-sudo pacman -S redshift xautolock numlockx volctl snixembed flameshot \
+sudo pacman -S redshift xautolock numlockx pasystray flameshot \
                nm-applet xfce4-power-manager blueberry
 ```
 

@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026.12.23
+
+### What Changed
+- **The volume icon in the tray is now pasystray; volctl and snixembed are gone.** volctl 1.x could only show its icon
+  through snixembed, and snixembed crashed after some hours, which took the icon away until the next login.
+  Scroll on the icon changes the volume, a right click opens the menu. An existing home folder keeps its old start
+  lines: refresh the config with `skell` to get the new icon.
+
+### Technical Details
+- The start block waits up to 10 s until PipeWire's default sink is in the sink list. pasystray never repaints its
+  icon when it only learns the default sink later, so starting too early left its blue "not connected" logo.
+- `run pasystray -S` keeps its own line, so the Startup apps page of the TWM tool Premium can switch it on and off.
+- kiro-system-files hides the XDG autostart entry pasystray ships (second icon in XFCE, early start in leftwm).
+- The package now depends on `pasystray` and `libpulse` (`pactl`).
+
+### Files Modified
+- `etc/skel/.config/ohmychadwm/scripts/run.sh`
+- `etc/skel/.config/ohmychadwm/scripts/install-ohmychadwm-on-arch.sh`
+- `etc/skel/.config/ohmychadwm/chadwm/dwm.c`
+- `etc/skel/.config/ohmychadwm/README.md`
+- `README.md`
+
 ## 2026.12.22
 
 ### What Changed

@@ -795,7 +795,7 @@ void cleanup(void) {
   if (showsystray) {
     /* Hand the icons back to the root window first: destroying the tray would destroy
      * their windows too, and GTK tray apps exit on that X error (Super+Shift+R killed
-     * nm-applet, volctl, ...). Back on root they re-dock when the next tray appears. */
+     * nm-applet, pasystray, ...). Back on root they re-dock when the next tray appears. */
     for (Client *i = systray->icons; i; i = i->next) {
       XUnmapWindow(dpy, i->win);
       XReparentWindow(dpy, i->win, root, 0, 0);
@@ -4025,7 +4025,7 @@ void updatesystray(void) {
     XChangeProperty(dpy, systray->win, netatom[NetSystemTrayVisual],
                     XA_VISUALID, 32, PropModeReplace,
                     (unsigned char *)&trayvisual, 1);
-    /* GTK tray icons (GtkStatusIcon, snixembed for SNI apps like volctl) recolour
+    /* GTK tray icons (GtkStatusIcon, like pasystray's) recolour
      * -symbolic icons from this property and fall back to black without it, so a
      * white symbolic icon was drawn black on the dark bar. Order: fg, error,
      * warning, success, each as 16-bit r,g,b. */
