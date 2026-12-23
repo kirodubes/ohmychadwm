@@ -23,6 +23,8 @@
 ### Files Modified
 - All pages, `css/site.css`, `js/search-index.js`, `assets/social.jpg` (new)
 - Generator: `common.py`, `l_home.py`, `l02.py`
+- `CLAUDE.md`: the site is live; where Premium is mentioned; pages are edited in the generator
+- `README.md`: the pages come from a generator
 
 ## 2026.12.21
 

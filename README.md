@@ -1,7 +1,8 @@
 # Ohmychadwm tutorial website
 
 A static tutorial for Ohmychadwm, a keyboard-driven X11 desktop built on chadwm. A home page and 12 lessons.
-Plain HTML, one stylesheet, one optional script. No build step, no framework.
+Plain HTML, one stylesheet, one optional script, no framework. The pages are written by a Python generator that is kept
+outside this folder, so don't edit the `.html` files by hand.
 
 ## View it
 
