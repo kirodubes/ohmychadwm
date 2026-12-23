@@ -4,9 +4,25 @@
 
 ### What Changed
 - Lesson 2: the volume icon is `pasystray` and comes with the package; volctl and snixembed are no longer mentioned.
+- Design polish after an audit with the Hallmark design skill (its layout and word-count advice was not followed: this is a tutorial).
+- Home: main screenshot at full width, "See it" moved up, the parts table replaced by a link to lesson 1, which has the same table.
+- Images and video cards line up with the text on the left instead of being centred at 80%.
+- Video cards: title, player and a YouTube link; the play icon that did nothing is gone.
+- "Get Premium on Ko-fi" in the left bar is an outlined button, so "Start the tutorial" is the only filled one on the home page.
+- Labels in normal case instead of spaced capitals; boxes have a thin border instead of a thick stripe.
+- Shared links show a preview picture.
+- Fixed: a dark shadow along the left edge on phones, "13 languages" (it is 14: English plus 13 translations), and the caption of the four-window screenshot.
+- Lesson 4: the Mintstick key reads `ctrl + alt + comma`, as in the package's key sheet.
+
+### Technical Details
+- The closed sidebar kept its 40px box-shadow on small screens; it now only has one when open.
+- `page()` in `common.py` takes `loading="lazy"` off the first image and gives it `fetchpriority="high"`.
+- `og:image` is `assets/social.jpg` (1200x630, from `desktop/deck.webp`) with an absolute URL (`SITE_URL` in `common.py`).
+- Lesson images and video cards are capped at 60rem.
 
 ### Files Modified
-- `02-install.html`, `js/search-index.js` (and `l02.py` in the generator)
+- All pages, `css/site.css`, `js/search-index.js`, `assets/social.jpg` (new)
+- Generator: `common.py`, `l_home.py`, `l02.py`
 
 ## 2026.12.21
 
