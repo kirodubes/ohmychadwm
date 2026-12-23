@@ -18,3 +18,17 @@ Static tutorial for Ohmychadwm: `index.html` plus 12 lessons. Not published yet;
 - Every `<img>` has `alt`. Image grids show two per row.
 - Display name is "Ohmychadwm". Never describe `ohmychadwm-appearance` as current.
 - Run `codespell` and a privacy grep before finishing.
+
+## Deploy (GitHub Pages, live since 2026-12-21)
+
+Live at https://kirodubes.github.io/ohmychadwm/, served from the **`gh-pages` branch** of `kirodubes/ohmychadwm`
+(orphan branch, root folder). `main` is the package source and never holds the site. This folder is the source;
+`gh-pages` only holds the published copy. To publish a change:
+
+1. Privacy grep + `codespell` (rule above).
+2. `cd ~/KIRO/ohmychadwm && git fetch origin && git worktree add <scratch>/omc-pages gh-pages`
+3. `rsync -a --delete --exclude=.git --exclude=.claude --exclude=.ruff_cache ~/KIRO-SPECIAL/ohmychadwm-website/ <scratch>/omc-pages/`
+   then `touch .nojekyll` there (rsync `--delete` removes it).
+4. In the worktree: stage the changed files by name, commit, `git push` (never force).
+5. `git worktree remove <scratch>/omc-pages`; wait for `gh api repos/kirodubes/ohmychadwm/pages/builds/latest --jq .status`
+   to say `built`, then check the changed page with curl.

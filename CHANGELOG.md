@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.23
+
+### What Changed
+- Lesson 2: the volume icon is `pasystray` and comes with the package; volctl and snixembed are no longer mentioned.
+
+### Files Modified
+- `02-install.html`, `js/search-index.js` (and `l02.py` in the generator)
+
 ## 2026.12.21
 
 ### What Changed
@@ -16,6 +24,7 @@
 - External links open in a new tab. Lesson 2 has a "Before you start" section: Arch and Arch-based only, X11, x86_64, Arch's own RAM and disk figures.
 - Search at the top of the left bar. It searches every section of every page from `js/search-index.js`, which the generator writes. Headings now have ids so results link to the section.
 - Lesson 11 and the videos page have the video "Edu 096: creating a new theme called meditation under 2 minutes".
+- Online at https://kirodubes.github.io/ohmychadwm/ (GitHub Pages, `gh-pages` branch of `kirodubes/ohmychadwm`).
 - Sharper images: every screenshot re-made from its full-size original. Menu text was blurred (960x540, heavy compression).
 
 ### Technical Details
@@ -33,4 +42,5 @@
 - `index.html`, `01-what-is-it.html` to `12-faq.html`, `videos.html`
 - `css/site.css`, `js/site.js`
 - `assets/` (desktop, themes, menu, tweak-tool, wallpapers)
-- `README.md`, `CHANGELOG.md`, `CLAUDE.md`, `.gitignore`
+- `README.md`, `CHANGELOG.md`, `CLAUDE.md` (deploy section), `.gitignore`
+- `kirodubes/ohmychadwm` branch `gh-pages` (published copy, with `.nojekyll`)
