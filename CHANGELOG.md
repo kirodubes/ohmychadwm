@@ -7,6 +7,10 @@
   through snixembed, and snixembed crashed after some hours, which took the icon away until the next login.
   Scroll on the icon changes the volume, a right click opens the menu. An existing home folder keeps its old start
   lines: refresh the config with `skell` to get the new icon.
+- **The volume icon is readable on a light bar.** It was always white, so it nearly disappeared with a light theme. It is
+  dark on a light bar now and still white on a dark one.
+  If ohmychadwm was built from your own config folder (any look or setting in the TWM tool does that), run `skell` and apply
+  the look again to get this.
 
 ### Technical Details
 - The start block waits up to 10 s until PipeWire's default sink is in the sink list. pasystray never repaints its
@@ -14,6 +18,8 @@
 - `run pasystray -S` keeps its own line, so the Startup apps page of the TWM tool Premium can switch it on and off.
 - kiro-system-files hides the XDG autostart entry pasystray ships (second icon in XFCE, early start in leftwm).
 - The package now depends on `pasystray` and `libpulse` (`pactl`).
+- `_NET_SYSTEM_TRAY_COLORS` is dark (`#222222`) when the tray background's luminance is above 55 %, else white. It follows `SchemeNorm`, the background of the tray.
+  A pasystray that keeps running while the theme changes repaints at the next volume change.
 
 ### Files Modified
 - `etc/skel/.config/ohmychadwm/scripts/run.sh`

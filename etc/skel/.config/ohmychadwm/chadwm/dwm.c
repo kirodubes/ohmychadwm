@@ -4027,10 +4027,14 @@ void updatesystray(void) {
                     (unsigned char *)&trayvisual, 1);
     /* GTK tray icons (GtkStatusIcon, like pasystray's) recolour
      * -symbolic icons from this property and fall back to black without it, so a
-     * white symbolic icon was drawn black on the dark bar. Order: fg, error,
-     * warning, success, each as 16-bit r,g,b. */
+     * white symbolic icon was drawn black on the dark bar. On a light bar theme
+     * the icon is dark: white disappeared there. Order: fg, error, warning,
+     * success, each as 16-bit r,g,b. */
     Atom traycolors = XInternAtom(dpy, "_NET_SYSTEM_TRAY_COLORS", False);
-    long traycolorvals[] = { 0xffff, 0xffff, 0xffff, 0xeeee, 0x2929, 0x2929,
+    XRenderColor *traybg = &scheme[SchemeNorm][ColBg].color;
+    long trayfg = (2126L * traybg->red + 7152L * traybg->green + 722L * traybg->blue) / 10000 > 0x8ccc
+                      ? 0x2222 : 0xffff;
+    long traycolorvals[] = { trayfg, trayfg, trayfg, 0xeeee, 0x2929, 0x2929,
                              0xf5f5, 0x7979, 0x0000, 0x4d4d, 0xafaf, 0x3636 };
     XChangeProperty(dpy, systray->win, traycolors, XA_CARDINAL, 32,
                     PropModeReplace, (unsigned char *)traycolorvals, 12);
