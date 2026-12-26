@@ -74,6 +74,10 @@ super + ctrl + s
 super + ctrl + shift + g
     gaming-tweak-tool
 
+#Virtual Machine Tweak Tool (Premium when installed)
+super + ctrl + shift + v
+    virtual-machine-tweak-tool
+
 #show keybindings
 super + k
     kiro-keybindings
