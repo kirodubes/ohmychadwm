@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.12.28
+
+### What Changed
+
+- **Auto-lock works** (Trigger › Toggle): it said "Enabled (10 min)" but the screen never locked. It now installs what it needs, locks after 10 minutes
+  and comes back at the next login.
+- **The shell you choose for Alacritty is saved** (Setup › Defaults › Shell); it said so before, but nothing changed.
+- **"Audio (PulseAudio)" is gone** from Update › Hardware: Kiro uses PipeWire, and starting PulseAudio next to it can cut the sound off.
+
+### Technical Details
+
+- `xautolock` got `-locker betterlockscreen -l dim` as loose words; the command is quoted now. The menu shows the real state (`pgrep`), not the marker file;
+  `run.sh` starts it at login while the marker is there.
+- The shell goes in a `[terminal.shell]` block, added when `alacritty.toml` has none.
+- Tested in a VM: locks by itself, unlocks, does not lock again; menu crawl clean.
+
+### Files Modified
+
+- `menu/ohmychadwm-menu.sh`, `scripts/run.sh`
+
 ## 2026.12.26
 
 ### Super + Ctrl + Shift + V: Virtual Machine Tweak Tool

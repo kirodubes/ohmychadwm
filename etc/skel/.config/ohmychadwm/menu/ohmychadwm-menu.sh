@@ -369,7 +369,7 @@ show_toggle_menu() {
     picom=$(_t "Start picom")
     fastcompmgr=$(_t "Start fastcompmgr")
     [[ -f "${HOME}/.local/state/ohmychadwm/toggles/nightlight-on" ]] && nightlight=$(_t "Disable night light")
-    [[ -f "${HOME}/.local/state/ohmychadwm/toggles/autolock-on" ]]   && autolock=$(_t "Disable auto-lock")
+    pgrep -x xautolock   &>/dev/null && autolock=$(_t "Disable auto-lock")
     pgrep -x picom       &>/dev/null && picom=$(_t "Stop picom")
     pgrep -x fastcompmgr &>/dev/null && fastcompmgr=$(_t "Stop fastcompmgr")
 
@@ -435,12 +435,14 @@ _toggle_nightlight() {
 _toggle_autolock() {
     local state_file="${HOME}/.local/state/ohmychadwm/toggles/autolock-on"
     mkdir -p "$(dirname "$state_file")"
-    if [[ -f "$state_file" ]]; then
-        pkill xautolock 2>/dev/null; rm -f "$state_file"
+    if pgrep -x xautolock &>/dev/null; then
+        pkill -x xautolock 2>/dev/null; rm -f "$state_file"
         notify-send "$(_t "Auto-lock")" "$(_t "Disabled")"
     else
+        _ensure_installed xautolock && _ensure_installed betterlockscreen || return 1
+        # run.sh starts it again at the next login while this file is there; same command in both
         touch "$state_file"
-        xautolock -time 10 -locker betterlockscreen -l dim -- --time-str="%H:%M" &>/dev/null &
+        setsid xautolock -time 10 -locker "betterlockscreen -l dim" &>/dev/null &
         disown
         notify-send "$(_t "Auto-lock")" "$(_t "Enabled (10 min)")"
     fi
@@ -921,13 +923,18 @@ show_alacritty_opacity_menu() {
 }
 
 show_alacritty_shell_menu() {
-    local current
-    current=$(grep -oP 'program\s*=\s*"\K[^"]+' "$ALACRITTY_CONF" | head -1)
-    local shell_list
-    shell_list=$(grep -v '^#' /etc/shells | grep '^/bin/')
-    local chosen
-    chosen=$(echo "$shell_list" | rofi -dmenu -p "$(_tf 'Shell (now $current)')" -width "$MENU_WIDTH" 2>/dev/null) || return 1
-    sed -i "s|^\(program\s*=\s*\)\"[^\"]*\"|\1\"${chosen}\"|" "$ALACRITTY_CONF"
+    local current chosen
+    current=$(sed -n '/^\[terminal\.shell\]/,/^\[/s/^program *= *"\(.*\)"/\1/p' "$ALACRITTY_CONF" | head -1)
+    current="${current:-$SHELL}"
+    chosen=$(grep '^/bin/' /etc/shells | sort -u | \
+        rofi -dmenu -p "$(_tf 'Shell (now $current)')" -width "$MENU_WIDTH" 2>/dev/null) || return 1
+    [[ -x "$chosen" ]] || return 1
+    # Kiro's alacritty.toml has no shell line, so without the block nothing changed
+    if grep -q '^\[terminal\.shell\]' "$ALACRITTY_CONF"; then
+        sed -i "/^\[terminal\.shell\]/,/^\$/s|^program *=.*|program = \"${chosen}\"|" "$ALACRITTY_CONF"
+    else
+        printf '\n[terminal.shell]\nprogram = "%s"\n' "$chosen" >> "$ALACRITTY_CONF"
+    fi
     notify-send "ohmychadwm" "$(_tf 'Alacritty shell set to ${chosen}')"
 }
 
@@ -1845,11 +1852,9 @@ show_restart_process_menu() {
 show_restart_hardware_menu() {
     case $(pick "$(_t "Hardware")" \
             pipewire   "$(_t "Audio (PipeWire)")" \
-            pulseaudio "$(_t "Audio (PulseAudio)")" \
             wifi       "Wi-Fi" \
             bluetooth  "Bluetooth") in
         pipewire)   _restart_pipewire ;;
-        pulseaudio) _restart_pulseaudio ;;
         wifi)       present_terminal "printf 'Running: sudo systemctl restart NetworkManager\n\n'; sudo systemctl restart NetworkManager && echo Done" ;;
         bluetooth)  present_terminal "printf 'Running: sudo systemctl restart bluetooth\n\n'; sudo systemctl restart bluetooth && echo Done" ;;
         *)           return 1 ;;
@@ -1881,11 +1886,6 @@ _restart_fastcompmgr() {
 _restart_pipewire() {
     OHM_MSG_OK="$(_t "PipeWire restarted")"; export OHM_MSG_OK
     present_terminal "printf '\$ systemctl --user restart pipewire pipewire-pulse wireplumber\n\n'; systemctl --user restart pipewire pipewire-pulse wireplumber && notify-send ohmychadwm \"\$OHM_MSG_OK\" && echo \"\$OHM_MSG_OK\""
-}
-
-_restart_pulseaudio() {
-    OHM_MSG_OK="$(_t "PulseAudio restarted")"; export OHM_MSG_OK
-    present_terminal "printf '\$ systemctl --user restart pulseaudio\n\n'; systemctl --user restart pulseaudio && notify-send ohmychadwm \"\$OHM_MSG_OK\" && echo \"\$OHM_MSG_OK\""
 }
 
 # ---------------------------------------------------------------------------

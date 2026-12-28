@@ -72,6 +72,8 @@ run fastcompmgr -c -C                                  # -C: no shadow on the ba
 
 # ── Keyboard ──────────────────────────────────────────────────────────────────
 run numlockx on                                       # Enable numlock on login
+# Auto-lock after 10 minutes, when it was switched on in the menu (Trigger › Toggle)
+[[ -f "$HOME/.local/state/ohmychadwm/toggles/autolock-on" ]] && run xautolock -time 10 -locker "betterlockscreen -l dim"
 # sxhkd reads keybindings from sxhkdrc and executes them independently of dwm.
 # Edit ~/.config/ohmychadwm/sxhkd/sxhkdrc to add or change keybindings.
 sxhkd -c ~/.config/ohmychadwm/sxhkd/sxhkdrc &
