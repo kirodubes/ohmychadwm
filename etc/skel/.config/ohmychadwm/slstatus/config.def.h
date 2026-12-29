@@ -96,6 +96,10 @@ static const struct arg args[] = {
     //{ disk_free,     " %s ",     "/"                 },  /* free on /       */
     //{ disk_used,     " %s ",     "/"                 },  /* used on /       */
 
+    /* Battery (laptop) — look up the name with: ls /sys/class/power_supply */
+    //{ battery_perc,  " BAT %s%% ", "BAT0"             },  /* battery %       */
+    //{ battery_state, "%s ",      "BAT0"              },  /* + charging, - on battery, o full */
+
     /* System */
     //{ load_avg,      " %s ",     NULL                },  /* load average    */
     //{ uptime,        " %s ",     NULL                },  /* uptime          */

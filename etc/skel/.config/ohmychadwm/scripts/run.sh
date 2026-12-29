@@ -44,6 +44,20 @@ run nm-applet                                         # NetworkManager wifi/eth 
 run pamac-tray                                        # Manjaro/Arch package manager tray
 #run variety                                          # Wallpaper rotator (optional)
 run flameshot                                         # Screenshot tool (tray + daemon)
+# Laptops: switch the battery icon in the tray on, once. A PC stays without it, and so does a laptop where it is
+# switched off later. "Device" batteries (wireless mouse, keyboard) do not count.
+has_laptop_battery() {
+  for supply in /sys/class/power_supply/*; do
+    [ "$(cat "$supply/type" 2>/dev/null)" = "Battery" ] || continue
+    [ "$(cat "$supply/scope" 2>/dev/null)" = "Device" ] || return 0
+  done
+  return 1
+}
+battery_marker="$HOME/.local/state/ohmychadwm/battery-icon-set"
+if [ ! -f "$battery_marker" ] && has_laptop_battery; then
+  xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/show-tray-icon -n -t bool -s true &&
+    mkdir -p "${battery_marker%/*}" && touch "$battery_marker"
+fi
 run xfce4-power-manager                               # Battery / display power management
 run xfce4-clipman                                     # Clipboard manager
 # Symbolic tray icons render dark grey in the X11 tray; the plain Surfn ones are white like the rest.

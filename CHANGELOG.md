@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.29
+
+### What Changed
+
+- **Laptops get a battery icon in the tray.** The power manager was already running, but its icon was hidden. A PC without a battery stays as it
+  was, also with a wireless mouse or keyboard that reports a battery. Switch the icon off and it stays off.
+- **Battery lines for the bar**, ready to uncomment in the slstatus configuration: the percentage and the charging state.
+
+### Technical Details
+
+- `run.sh` looks for a power supply of type `Battery` whose scope is not `Device`, and sets `show-tray-icon` before the power manager starts. It does
+  this once, with a marker in `~/.local/state/ohmychadwm/`: Kiro's XFCE settings ship the icon as off, so "only when never set" would do nothing.
+- Existing users keep their own configuration; new users get it.
+- Tested in a VM with a simulated battery (`test_power`): icon on a laptop, none on a PC, stays off once switched off. Full `tests/check.sh` clean.
+
+### Files Modified
+
+- `scripts/run.sh`, `slstatus/config.def.h`, `CHANGELOG.md`
+
 ## 2026.12.28
 
 ### What Changed
