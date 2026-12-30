@@ -539,6 +539,17 @@ show_windows_look_menu() {
 }
 
 
+# Name of the laptop battery (BAT0, BAT1, …), nothing on a PC. "Device" batteries (wireless mouse, keyboard) do not count.
+_laptop_battery() {
+    local supply
+    for supply in "${OHMYCHADWM_POWER_SUPPLY:-/sys/class/power_supply}"/*; do
+        [[ "$(cat "$supply/type" 2>/dev/null)" == Battery ]] || continue
+        [[ "$(cat "$supply/scope" 2>/dev/null)" == Device ]] && continue
+        basename "$supply"
+        return 0
+    done
+}
+
 show_slstatus_menu() {
     local config="${OHMYCHADWM_CONFIG}/slstatus/config.def.h"
     local -a names=(datetime uptime cpu_perc disk_free disk_used hostname kernel_release load_avg netspeed_rx netspeed_tx ram_free ram_perc ram_used swap_free swap_perc)
@@ -558,7 +569,11 @@ show_slstatus_menu() {
         [ram_used]="$(_t "RAM used")"
         [swap_free]="$(_t "Swap free")"
         [swap_perc]="$(_t "Swap usage %")"
+        [battery_perc]="$(_t "Battery")"
     )
+    local battery
+    battery=$(_laptop_battery)
+    [[ -n "$battery" ]] && grep -q '{ battery_perc,' "$config" && names+=(battery_perc)
 
     local selected_row=0
 
@@ -575,7 +590,7 @@ show_slstatus_menu() {
         rows+=(apply "$(_t "Apply & rebuild")")
 
         local chosen
-        chosen=$(pick "$(_t "Status modules")" "${rows[@]}" -- "-lines 16 -selected-row ${selected_row}") || return 1
+        chosen=$(pick "$(_t "Status modules")" "${rows[@]}" -- "-lines $(( ${#names[@]} + 1 )) -selected-row ${selected_row}") || return 1
 
         if [[ "$chosen" == apply ]]; then
             (cd "${OHMYCHADWM_CONFIG}/slstatus" && alacritty -e bash -c './rebuild.sh; exec bash')
@@ -588,6 +603,7 @@ show_slstatus_menu() {
         done
         if grep -qP "^\s*\{\s*${chosen}," "$config"; then
             sed -i "s|^\(\s*\){ ${chosen},|\1//{ ${chosen},|" "$config"
+            [[ "$chosen" == battery_perc ]] && sed -i 's|^\(\s*\){ battery_state,|\1//{ battery_state,|' "$config"
         else
             sed -i "s|^\(\s*\)//{ ${chosen},|\1{ ${chosen},|" "$config"
             # Net speed needs this machine's interface, not the one written in the config (enp3s0).
@@ -595,6 +611,11 @@ show_slstatus_menu() {
                 local iface
                 iface=$(awk '$2 == "00000000" { print $1; exit }' /proc/net/route 2>/dev/null)
                 [[ -n "$iface" ]] && sed -i -E "s|^(\s*\{ ${chosen},[^\"]*\"[^\"]*\",\s*)\"[^\"]*\"|\1\"${iface}\"|" "$config"
+            fi
+            # Percentage and charging state go together, with this laptop's battery name.
+            if [[ "$chosen" == battery_perc ]]; then
+                sed -i 's|^\(\s*\)//{ battery_state,|\1{ battery_state,|' "$config"
+                sed -i -E "s#^(\s*\{ battery_(perc|state),[^\"]*\"[^\"]*\",\s*)\"[^\"]*\"#\1\"${battery}\"#" "$config"
             fi
         fi
     done

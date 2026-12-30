@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12.30
+
+### What Changed
+
+- **Laptops: show the battery in the bar from the menu** (Appearance › Bar › Status modules › Battery). It switches on the percentage and the charging
+  state together and fills in the name of this laptop's battery. On a PC the row is not there.
+
+### Technical Details
+
+- `_laptop_battery` finds the first supply of type `Battery` whose scope is not `Device`. The label was already translated in all 13 languages.
+- The menu crawl runs on a simulated laptop (`OHMYCHADWM_POWER_SUPPLY`), with a wireless mouse battery it must skip, and a scenario checks both lines.
+- Tested in a VM with and without a simulated battery.
+
+### Files Modified
+
+- `menu/ohmychadwm-menu.sh`, `tests/menu_crawl.py`, `CHANGELOG.md`
+
 ## 2026.12.29
 
 ### What Changed

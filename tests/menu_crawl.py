@@ -274,6 +274,16 @@ def make_home(root: Path) -> Path:
     return home
 
 
+def _fake_laptop(root: Path) -> Path:
+    """Power supplies of a laptop: a wireless mouse first, then BAT1, so the menu must skip the mouse."""
+    supplies = root / "power_supply"
+    for name, scope in (("0mouse", "Device"), ("BAT1", "System")):
+        (supplies / name).mkdir(parents=True, exist_ok=True)
+        (supplies / name / "type").write_text("Battery\n")
+        (supplies / name / "scope").write_text(f"{scope}\n")
+    return supplies
+
+
 def _sources(home: Path) -> dict[str, bytes]:
     """The config sources a rebuild compiles (generated config.h excluded)."""
     base = home / ".config/ohmychadwm"
@@ -300,6 +310,7 @@ def run_path(root: Path, bin_dir: Path, seq: list[int], timeout: int, home: Path
         "LANG": SETTINGS["lang"],
         "LC_ALL": SETTINGS["lang"],
         "OHMYCHADWM_SKEL": str(OHM),
+        "OHMYCHADWM_POWER_SUPPLY": str(_fake_laptop(root)),
     }
     menu = home / ".config/ohmychadwm/menu/ohmychadwm-menu.sh"
     try:
@@ -400,6 +411,11 @@ SCENARIOS = [
         # A name no machine has, so the test proves the menu writes the real one.
         lambda h: _set_netspeed_iface(h, "bogus0"),
     ),
+    (
+        "Battery switches on the percentage and the state, with this laptop's battery name",
+        [("Appearance", "Bar", "Status modules", "✗ Battery")],
+        lambda h: _battery_lines(h),
+    ),
 ]
 
 
@@ -424,6 +440,12 @@ def _qwerty_again(home: Path) -> bool | str:
     if (base / "keybindings.txt").read_text() != (OHM / "keybindings.txt").read_text():
         return "keybindings.txt is not the shipped (QWERTY) cheatsheet"
     return True
+
+
+def _battery_lines(home: Path) -> bool | str:
+    text = (home / ".config/ohmychadwm/slstatus/config.def.h").read_text()
+    lines = re.findall(r'^\s*\{ battery_(?:perc|state),\s*"[^"]*",\s*"([^"]*)"', text, re.MULTILINE)
+    return lines == ["BAT1", "BAT1"] or f"battery lines switched on use {lines}, expected BAT1 twice"
 
 
 def _netspeed_iface(home: Path) -> bool | str:
