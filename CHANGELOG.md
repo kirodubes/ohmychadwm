@@ -6,16 +6,22 @@
 
 - **Laptops: show the battery in the bar from the menu** (Appearance › Bar › Status modules › Battery). It switches on the percentage and the charging
   state together and fills in the name of this laptop's battery. On a PC the row is not there.
+- **The desktop comes back after sleep on NVIDIA with picom.** Whoever chose picom instead of the default fastcompmgr got black screens after
+  waking the PC. Now the picture returns by itself. It comes with a normal update: your own `run.sh` does not have to change.
 
 ### Technical Details
 
 - `_laptop_battery` finds the first supply of type `Battery` whose scope is not `Device`. The label was already translated in all 13 languages.
 - The menu crawl runs on a simulated laptop (`OHMYCHADWM_POWER_SUPPLY`), with a wireless mouse battery it must skip, and a scenario checks both lines.
 - Tested in a VM with and without a simulated battery.
+- The wake fix is tested on riker (RTX 2060, driver 620, three screens): picom was black after a wake without it and fine with it; fastcompmgr and
+  logging out still work.
+- `ohmychadwm-resume-redraw` waits for logind's wake signal and runs `glxinfo -B` once, only while picom runs; it ends with the X session. Same cure
+  as `kiro-xfce-resume-redraw`. `exec-ohmychadwm` starts it, because `run.sh` is the user's own copy. New dependency: `mesa-utils` (glxinfo).
 
 ### Files Modified
 
-- `menu/ohmychadwm-menu.sh`, `tests/menu_crawl.py`, `CHANGELOG.md`
+- `menu/ohmychadwm-menu.sh`, `tests/menu_crawl.py`, `usr/bin/exec-ohmychadwm`, `usr/bin/ohmychadwm-resume-redraw` (new), `CHANGELOG.md`
 
 ## 2026.12.29
 

@@ -1,0 +1,47 @@
+#!/bin/sh
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+# Purpose: runs inside an ohmychadwm session (started by exec-ohmychadwm),
+#   waits for logind's "woke up from sleep" signal and then, only when picom
+#   is the compositor, starts one short OpenGL client (glxinfo -B), which
+#   makes picom draw again. Exits together with the X session.
+# Why: on NVIDIA 620 picom (glx) draws nothing after a resume: black screens
+#   until a new OpenGL window opens. Found on riker (RTX 2060), 2026-12-30.
+#   The default fastcompmgr does not have the problem. Same cure as
+#   kiro-xfce-resume-redraw, a copy because kiro-xfce is not always installed.
+#####################################################################
+
+command -v gdbus >/dev/null 2>&1 || exit 0
+command -v xprop >/dev/null 2>&1 || exit 0
+command -v glxinfo >/dev/null 2>&1 || exit 0
+
+fifo="${XDG_RUNTIME_DIR:-/tmp}/ohmychadwm-resume-redraw.$$"
+rm -f "$fifo"
+mkfifo "$fifo" || exit 0
+
+gdbus monitor --system --dest org.freedesktop.login1 --object-path /org/freedesktop/login1 >"$fifo" 2>/dev/null &
+gdbus_pid=$!
+
+# gdbus never ends by itself: without this the helper (and with it the whole
+# login) outlives the logout. xprop -spy exits when X goes away.
+(
+	xprop -root -spy _NET_ACTIVE_WINDOW >/dev/null 2>&1
+	kill "$gdbus_pid" 2>/dev/null
+) &
+
+while read -r line; do
+	case "$line" in
+		*PrepareForSleep*false*)
+			# give the driver a moment to bring the screens back first
+			sleep 2
+			pgrep -u "$(id -u)" -x picom >/dev/null && glxinfo -B >/dev/null 2>&1
+			;;
+	esac
+done <"$fifo"
+
+rm -f "$fifo"
+exit 0

@@ -12,5 +12,9 @@ elif [ ! -d "$HOME/.config/ohmychadwm" ]; then
     cp -r /etc/skel/.config/ohmychadwm "$HOME/.config/ohmychadwm"
 fi
 
+# picom on NVIDIA stays black after waking from sleep. Started here and not in run.sh, which is the user's own copy:
+# this way an update brings it to everybody.
+[ -x /usr/bin/ohmychadwm-resume-redraw ] && /usr/bin/ohmychadwm-resume-redraw &
+
 # Run the script
 ~/.config/ohmychadwm/scripts/run.sh
