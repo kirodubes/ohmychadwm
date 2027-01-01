@@ -26,6 +26,11 @@ mkfifo "$fifo" || exit 0
 gdbus monitor --system --dest org.freedesktop.login1 --object-path /org/freedesktop/login1 >"$fifo" 2>/dev/null &
 gdbus_pid=$!
 
+# Logging out runs "pkill ohmychadwm" (shutdown_ohmychadwm.sh), which hits this helper too: its name starts the same.
+# Take gdbus along then, otherwise it stays behind and logind keeps the old login as "closing".
+trap 'kill "$gdbus_pid" 2>/dev/null; rm -f "$fifo"' EXIT
+trap 'exit 0' HUP INT TERM
+
 # gdbus never ends by itself: without this the helper (and with it the whole
 # login) outlives the logout. xprop -spy exits when X goes away.
 (
@@ -43,5 +48,4 @@ while read -r line; do
 	esac
 done <"$fifo"
 
-rm -f "$fifo"
 exit 0

@@ -1,5 +1,22 @@
 # Changelog
 
+## 2027.01.01
+
+### What Changed
+
+- **Logging out leaves nothing behind.** After every log out a small helper program kept running, and the system kept the old login open as "closing". It was harmless, but one more stayed after each log out.
+
+### Technical Details
+
+- `shutdown_ohmychadwm.sh` runs `pkill ohmychadwm`, which matches the start of a name and so also stopped `ohmychadwm-resume-redraw`, before that
+  could stop its own `gdbus monitor`. The helper now has a trap that takes `gdbus` and its fifo along.
+- Repaired in the helper and not in the script, because the script is the user's own copy and an update does not change it.
+- Tested on picard: 2 of 2 log outs left a `gdbus` before, none after. The reaction to waking up still works (test with stub programs).
+
+### Files Modified
+
+- `usr/bin/ohmychadwm-resume-redraw`, `CHANGELOG.md`
+
 ## 2026.12.30
 
 ### What Changed
