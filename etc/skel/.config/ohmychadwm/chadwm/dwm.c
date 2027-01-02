@@ -142,6 +142,7 @@ enum {
   NetActiveWindow,
   NetWMWindowType,
   NetWMWindowTypeDialog,
+  NetWMWindowTypeNotification,
   NetClientList,
   NetClientInfo,
   NetDesktopNames,
@@ -297,6 +298,7 @@ static void grabbuttons(Client *c, int focused);
 static void grabkeys(void);
 static void hide(Client *c);
 static void incnmaster(const Arg *arg);
+static int isnotification(Window w);
 static void keypress(XEvent *e);
 static void killclient(const Arg *arg);
 static void killall(const Arg *arg);
@@ -1003,6 +1005,15 @@ void configurerequest(XEvent *e) {
   } else {
     wc.x = ev->x;
     wc.y = ev->y;
+    if ((ev->value_mask & CWY) && isnotification(ev->window)) {
+      /* xfce4-notifyd counts from the screen edge: shift by the bar, so a stack
+       * of popups keeps its spacing */
+      m = recttomon(ev->x, ev->y, ev->width, ev->height);
+      if (ev->y < m->my + m->mh / 2)
+        wc.y += m->wy - m->my;
+      else
+        wc.y -= m->my + m->mh - (m->wy + m->wh);
+    }
     wc.width = ev->width;
     wc.height = ev->height;
     wc.border_width = ev->border_width;
@@ -2155,6 +2166,15 @@ static int isuniquegeom(XineramaScreenInfo *unique, size_t n,
 }
 #endif /* XINERAMA */
 
+/* xfce4-notifyd does not set override_redirect: managed as a client, its popup
+ * would take the focus and the title in the bar */
+int isnotification(Window w) {
+  Client c = {.win = w};
+
+  return getatomprop(&c, netatom[NetWMWindowType]) ==
+         netatom[NetWMWindowTypeNotification];
+}
+
 void keypress(XEvent *e) {
   unsigned int i;
   KeySym keysym;
@@ -2308,6 +2328,7 @@ void maprequest(XEvent *e) {
   static XWindowAttributes wa;
   XMapRequestEvent *ev = &e->xmaprequest;
   Client *i;
+  Monitor *m;
   if ((i = wintosystrayicon(ev->window))) {
     sendevent(i->win, netatom[Xembed], StructureNotifyMask, CurrentTime,
               XEMBED_WINDOW_ACTIVATE, 0, systray->win, XEMBED_EMBEDDED_VERSION);
@@ -2317,7 +2338,14 @@ void maprequest(XEvent *e) {
 
   if (!XGetWindowAttributes(dpy, ev->window, &wa) || wa.override_redirect)
     return;
-  if (!wintoclient(ev->window))
+  if (wintoclient(ev->window))
+    return;
+  if (isnotification(ev->window)) {
+    m = recttomon(wa.x, wa.y, wa.width, wa.height);
+    if (wa.y < m->wy)
+      XMoveWindow(dpy, ev->window, wa.x, m->wy);
+    XMapRaised(dpy, ev->window);
+  } else
     manage(ev->window, &wa);
 }
 
@@ -2919,7 +2947,7 @@ void scan(void) {
   if (XQueryTree(dpy, root, &d1, &d2, &wins, &num)) {
     for (i = 0; i < num; i++) {
       if (!XGetWindowAttributes(dpy, wins[i], &wa) || wa.override_redirect ||
-          XGetTransientForHint(dpy, wins[i], &d1))
+          XGetTransientForHint(dpy, wins[i], &d1) || isnotification(wins[i]))
         continue;
       if (wa.map_state == IsViewable || getstate(wins[i]) == IconicState)
         manage(wins[i], &wa);
@@ -3215,6 +3243,8 @@ void setup(void) {
   netatom[NetWMWindowType] = XInternAtom(dpy, "_NET_WM_WINDOW_TYPE", False);
   netatom[NetWMWindowTypeDialog] =
       XInternAtom(dpy, "_NET_WM_WINDOW_TYPE_DIALOG", False);
+  netatom[NetWMWindowTypeNotification] =
+      XInternAtom(dpy, "_NET_WM_WINDOW_TYPE_NOTIFICATION", False);
   netatom[NetClientList] = XInternAtom(dpy, "_NET_CLIENT_LIST", False);
   netatom[NetWMWindowOpacity] = XInternAtom(dpy, "_NET_WM_WINDOW_OPACITY", False);
   xatom[Manager] = XInternAtom(dpy, "MANAGER", False);

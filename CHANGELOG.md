@@ -1,5 +1,27 @@
 # Changelog
 
+## 2027.01.02
+
+### What Changed
+
+- **Shortcuts reach your window while a notification is on the screen.** Before, Super+Q closed the notification instead of your window,
+  Super+F did nothing, and the bar showed "xfce4-notifyd" as the title.
+- **Notifications stay clear of the bar.** They could cover the clock and the tray icons.
+
+### Technical Details
+
+- `xfce4-notifyd` does not set `override_redirect`, so `manage()` made its popup the selected client. `isnotification()` checks for
+  `_NET_WM_WINDOW_TYPE_NOTIFICATION`; `maprequest()` now only maps and raises such a window, and `scan()` skips it after Super+Shift+R.
+- `configurerequest()` shifts a popup by the height of the bar, at the top or the bottom. A shift and not a limit: `xfce4-notifyd` counts from
+  the edge of the screen, and a stack of popups keeps its spacing this way.
+- Tested in QEMU, old and new version next to each other: Super+Q, Super+F, typing, click to close, three popups, top and bottom right, a
+  restart with a popup open.
+- Who rebuilds from an older copy in `~/.config/ohmychadwm` (a theme switch does) builds that older `dwm.c`.
+
+### Files Modified
+
+- `etc/skel/.config/ohmychadwm/chadwm/dwm.c`, `CHANGELOG.md`
+
 ## 2027.01.01
 
 ### What Changed
